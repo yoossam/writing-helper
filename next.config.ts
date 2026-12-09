@@ -7,6 +7,24 @@ if (basePath && (!basePath.startsWith("/") || basePath.includes("?") || basePath
   throw new Error("NEXT_PUBLIC_BASE_PATH must be an absolute path such as /lab");
 }
 
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "https://api.xn--vz0ba242ncqcba79xhwx.site";
+const supabaseOrigin = new URL(supabaseUrl).origin;
+const supabaseWs = supabaseOrigin.replace(/^http/, "ws");
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "frame-src 'none'",
+  "form-action 'self'",
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  `img-src 'self' data: blob: ${supabaseOrigin}`,
+  `connect-src 'self' ${supabaseOrigin} ${supabaseWs}`,
+  "worker-src 'self' blob:",
+].join("; ");
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.219.102", "192.168.219.117", "helper.xn--vz0ba242ncqcba79xhwx.site"],
   output: "standalone",
@@ -17,8 +35,10 @@ const nextConfig: NextConfig = {
   deploymentId: process.env.NEXT_PUBLIC_BUILD_VERSION || undefined,
   poweredByHeader: false,
   // 보안 헤더(2026-10-11 보안 점검). 연구소 응답에는 아무 헤더도 없었다. 다른 사이트 틀 안에 넣기·형식 추측·주소 조각 노출·
-  // 카메라/마이크 요청을 막는다. 연구소는 틀(iframe)·카메라·마이크를 쓰지 않는다. 내용 보안 정책(CSP)은 Next 가 쓰는 인라인
-  // 스크립트 때문에 따로 시험해서 넣는다(OPEN_ITEMS).
+  // 카메라/마이크 요청을 막는다. 연구소는 틀(iframe)·카메라·마이크를 쓰지 않는다.
+  // 내용 보안 정책(CSP, 2026-12-09 아지트 보안 점검·OI-032): 스크립트·연결을 이 사이트와 아지트 API 로만 묶는다.
+  // Next 가 페이지마다 인라인 스크립트를 넣어 script-src 에 'unsafe-inline' 이 남는다(nonce 를 쓰면 모든 쪽이 매번 새로 그려져
+  // 느려진다). 그래도 바깥 스크립트·바깥 연결·다른 사이트 틀 넣기·<base>·<object> 는 막힌다.
   async headers() {
     return [
       {
@@ -28,6 +48,7 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { key: "Content-Security-Policy", value: contentSecurityPolicy },
         ],
       },
     ];
