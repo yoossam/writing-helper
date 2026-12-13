@@ -58,10 +58,10 @@ export function EditRoomButton({
     <>
       <button
         onClick={openEditor}
-        className="text-sm text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 px-2 py-1 rounded-lg transition-colors"
+        className="lab-text-button"
         title="활동 이름·주제 수정"
       >
-        ✏️ 수정
+        수정
       </button>
 
       {open && (
@@ -137,7 +137,7 @@ export function EditRoomButton({
               <button
                 onClick={handleSave}
                 disabled={pending || form.title.trim().length === 0}
-                className="flex-1 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+                className="flex-1 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
               >
                 {pending ? "저장 중..." : "저장"}
               </button>

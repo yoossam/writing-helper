@@ -25,7 +25,7 @@ export function QuestionCardVisibilityButton({
           : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
       } ${className}`}
     >
-      {showQuestionCards ? "질문만 보기" : "🃏 카드와 함께보기"}
+      {showQuestionCards ? "질문만 보기" : "카드와 함께보기"}
     </button>
   );
 }

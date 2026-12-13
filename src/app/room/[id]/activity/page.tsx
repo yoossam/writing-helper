@@ -495,8 +495,8 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
 
   if (pageLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center p-4">
-        <div className="bg-white rounded-3xl shadow-xl p-10 w-full max-w-sm text-center">
+      <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+        <div className="bg-white rounded-3xl shadow-xs p-10 w-full max-w-sm text-center">
           <div className="text-5xl mb-4 animate-pulse">⏳</div>
           <h1 className="text-xl font-bold text-gray-800">활동을 준비하고 있어요</h1>
           <p className="text-sm text-gray-500 mt-3">학생 정보를 확인한 뒤 알맞은 활동 화면으로 이동합니다.</p>
@@ -507,9 +507,8 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
 
   if (error && (!activityType || !step)) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-rose-50 to-orange-100 flex items-center justify-center p-4">
-        <div className="bg-white rounded-3xl shadow-xl p-8 w-full max-w-md text-center">
-          <div className="text-5xl mb-4">⚠️</div>
+      <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+        <div className="bg-white rounded-3xl shadow-xs p-8 w-full max-w-md text-center">
           <h1 className="text-xl font-bold text-gray-800">학생 참여를 이어갈 수 없어요</h1>
           <p className="text-sm text-red-500 mt-3 whitespace-pre-line">{error}</p>
           <button
@@ -815,14 +814,13 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
       const canPickMore = !filled || Boolean(editingSelectionId);
 
       return (
-        <div className="min-h-screen bg-gradient-to-br from-sky-50 to-cyan-100">
+        <div className="lab-student-page min-h-screen">
           <div className="mx-auto w-full max-w-[1200px] px-4 py-6 space-y-4">
             {/* 머리말 — 어느 단계인지가 아니라 몇 개 담았는지를 보여 준다(화면이 하나뿐이다). */}
-            <div className="rounded-3xl bg-white p-5 shadow-lg">
+            <div className="rounded-3xl bg-white p-5 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl">{questionModeMeta.icon}</span>
-                  <div>
+                                    <div>
                     <h1 className="text-xl font-bold text-gray-800">질문 만들기</h1>
                     <p className="text-sm text-sky-600 font-semibold">{questionModeMeta.label}</p>
                   </div>
@@ -842,7 +840,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
             </div>
 
             {/* 오늘의 미션 — 접었다 펼 수 있게 두어 첫 화면을 따로 두지 않는다. */}
-            <div className="rounded-3xl bg-white p-5 shadow-lg">
+            <div className="rounded-3xl bg-white p-5 shadow-xs">
               <button
                 type="button"
                 onClick={() => setGuideOpen((open) => !open)}
@@ -859,7 +857,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
               {guideOpen && (
                 <div className="mt-4 grid gap-3 lg:grid-cols-2">
                   {topicDescription && (
-                    <div className="rounded-2xl bg-gradient-to-br from-sky-50 to-cyan-100 px-4 py-4">
+                    <div className="rounded-2xl bg-sky-50 px-4 py-4">
                       <p className="text-sm font-semibold text-sky-700">선생님 설명</p>
                       <p className="mt-2 whitespace-pre-line text-sm leading-7 text-sky-950">{topicDescription}</p>
                     </div>
@@ -877,7 +875,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
             {/* 본문 — 왼쪽에서 고르고 오른쪽에서 바로 쓴다. 화면을 넘기지 않는다. */}
             <div className={`grid gap-4 ${showPicker ? "lg:grid-cols-2" : ""}`}>
               {showPicker && (
-                <div className="rounded-3xl bg-white p-5 shadow-lg">
+                <div className="rounded-3xl bg-white p-5 shadow-xs">
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="text-base font-bold text-gray-800">
                       {isTeacherPool ? "선생님이 준비한 질문" : "질문 고르기"}
@@ -906,7 +904,6 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
                                 selected ? area.badge : `${area.chip.bg} ${area.chip.text} ${area.chip.border} border`
                               }`}
                             >
-                              <span>{area.emoji}</span>
                               <span>{area.label}</span>
                               <span className={`text-xs ${selected ? "text-white/80" : "opacity-60"}`}>{promptCount}</span>
                             </button>
@@ -995,7 +992,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
 
               {/* 오른쪽 — 쓰는 곳. 고른 질문이 여기에 담긴다. */}
               <div className="space-y-4">
-                <div className="rounded-3xl bg-white p-5 shadow-lg">
+                <div className="rounded-3xl bg-white p-5 shadow-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-base font-bold text-gray-800">
                       {editingSelectionId ? "담은 질문 고치기" : "내 질문 쓰기"}
@@ -1058,7 +1055,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
                   </div>
                 </div>
 
-                <div className="rounded-3xl bg-white p-5 shadow-lg">
+                <div className="rounded-3xl bg-white p-5 shadow-xs">
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="text-base font-bold text-gray-800">담은 질문</h2>
                     <span className="text-sm font-semibold text-sky-600">
@@ -1146,9 +1143,8 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
 
     if (step === "question_submitting") {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-sky-50 to-cyan-100 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl shadow-xl p-10 w-full max-w-sm text-center">
-            <div className="text-6xl mb-6 animate-bounce">📝</div>
+        <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl shadow-xs p-10 w-full max-w-sm text-center">
             <h1 className="text-2xl font-bold text-gray-800 mb-2">질문을 정리하고 있어요</h1>
             <p className="text-gray-500 text-sm">선생님이 바로 볼 수 있게 제출 중이에요.</p>
           </div>
@@ -1204,10 +1200,9 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
     }
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-violet-50 to-indigo-100 p-4">
+      <div className="lab-student-page min-h-screen p-4">
         <div className="max-w-3xl mx-auto pt-8 pb-16 space-y-4">
-          <div className="bg-white rounded-3xl shadow-xl p-6 text-center">
-            <div className="text-5xl mb-3">🗳️</div>
+          <div className="bg-white rounded-3xl shadow-xs p-6 text-center">
             <h1 className="text-2xl font-bold text-gray-800">좋은 질문 고르기</h1>
             <p className="text-gray-500 mt-2 text-sm leading-relaxed">
               친구들이 만든 질문을 익명으로 읽고, 오늘 기준에 맞는 좋은 질문을 골라봐요.
@@ -1217,7 +1212,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+          <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-violet-500">좋은 질문의 기준</p>
@@ -1243,7 +1238,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
             )}
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+          <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-violet-500">익명 질문 목록</p>
@@ -1354,9 +1349,8 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
 
     if (step === "one_line_submitting") {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-rose-50 to-pink-100 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl shadow-xl p-10 w-full max-w-sm text-center">
-            <div className="text-6xl mb-6 animate-bounce">💬</div>
+        <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl shadow-xs p-10 w-full max-w-sm text-center">
             <h1 className="text-2xl font-bold text-gray-800 mb-2">한 줄을 정리하고 있어요</h1>
             <p className="text-gray-500 text-sm">친구들이 볼 수 있는 보드에 올리는 중이에요.</p>
           </div>
@@ -1365,10 +1359,9 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
     }
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-rose-50 to-pink-100 p-4">
+      <div className="lab-student-page min-h-screen p-4">
         <div className="max-w-[1200px] mx-auto pt-8 pb-16 space-y-4">
-          <div className="bg-white rounded-3xl shadow-xl p-6 text-center">
-            <div className="text-5xl mb-3">💬</div>
+          <div className="bg-white rounded-3xl shadow-xs p-6 text-center">
             <h1 className="text-2xl font-bold text-gray-800">한줄모아</h1>
             <p className="mt-2 rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
               오늘 활동: <strong>{topic}</strong>
@@ -1379,7 +1372,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
           </div>
 
           {(coreKeywords.length > 0 || auxiliaryKeywords.length > 0) && (
-            <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+            <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
               {coreKeywords.length > 0 && (
                 <div>
                   <div className="flex items-center gap-2">
@@ -1433,7 +1426,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
             </div>
           )}
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+          <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">내가 작성한 문장</label>
               <StudentSpellingTextarea
@@ -1516,9 +1509,8 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
 
     if (step === "hanja_submitting") {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl shadow-xl p-10 w-full max-w-sm text-center">
-            <div className="text-6xl mb-6 animate-bounce">📜</div>
+        <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl shadow-xs p-10 w-full max-w-sm text-center">
             <h1 className="text-2xl font-bold text-gray-800 mb-2">문장을 저장하고 있어요</h1>
             <p className="text-gray-500 text-sm">친구들과 함께 보는 보드에 올리는 중이에요.</p>
           </div>
@@ -1527,10 +1519,9 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
     }
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 p-4">
+      <div className="lab-student-page min-h-screen p-4">
         <div className="max-w-[1200px] mx-auto pt-8 pb-16 space-y-4">
-          <div className="bg-white rounded-3xl shadow-xl p-6 text-center">
-            <div className="text-5xl mb-2">📜</div>
+          <div className="bg-white rounded-3xl shadow-xs p-6 text-center">
             <h1 className="text-2xl font-bold text-gray-800">한자 활용 문장 만들기</h1>
             <p className="text-gray-500 text-sm leading-relaxed mt-2">
               {hanjaWritingConfig.promptDescription}
@@ -1540,7 +1531,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 border-2 border-amber-200">
+          <div className="bg-white rounded-3xl shadow-xs p-6 border-2 border-amber-200">
             <div className="text-center">
               <p className="text-xs font-bold uppercase tracking-wide text-amber-500">오늘의 단어</p>
               <h2 className="mt-2 text-5xl font-bold text-gray-900">{card.word}</h2>
@@ -1591,7 +1582,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
             )}
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+          <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
             <div className="space-y-4">
               {normalizedContents.map((content, index) => {
                 const trimmedContent = trimmedContents[index];
@@ -1662,14 +1653,14 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
     )).length;
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 p-4">
+      <div className="lab-student-page min-h-screen p-4">
         <div className="max-w-[1200px] mx-auto">
           {/*
             * 상단 머리말 — 예전에는 전부 가운데 정렬이라 **넓은 화면에서 양옆이 휑했고**, 진행 숫자가
             * 따로 한 줄을 먹었다(2026-08-25 지적). 왼쪽 정렬로 바꿔 가로를 쓰고, 숫자는 안내 문장
             * 오른쪽 끝으로 보내 한 줄로 합쳤다. 좁은 화면에서는 `flex-wrap` 으로 자연스럽게 접힌다.
             */}
-          <div className="bg-white rounded-3xl shadow-xl px-5 py-4 mb-4 sm:px-6">
+          <div className="bg-white rounded-3xl shadow-xs px-5 py-4 mb-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
               <div className="min-w-0">
                 <p className="text-xs text-gray-400 uppercase tracking-wide font-semibold">개요 짜기</p>
@@ -1706,7 +1697,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
               (a) => a.section === key && !excludedItemIds.has(a.itemId)
             );
             return (
-              <div key={key} className="bg-white rounded-3xl shadow-lg p-5 mb-4">
+              <div key={key} className="bg-white rounded-3xl shadow-xs p-5 mb-4">
                 <div className="flex items-center justify-between mb-3">
                   <h2 className="text-xl font-bold text-orange-500 flex items-center gap-2">
                     <BadgeCircle className="bg-orange-100 text-orange-500">
@@ -1749,7 +1740,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
                           disabled={orderIndex === 0}
                           onClick={() => moveTemplateItem(answer.itemId, -1)}
                           aria-label={`${answer.label || "이 항목"} 위로 옮기기`}
-                          className="rounded-lg px-1.5 py-0.5 text-sm text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+                          className="lab-move-button"
                         >
                           ▲
                         </button>
@@ -1758,7 +1749,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
                           disabled={orderIndex === sectionAnswers.length - 1}
                           onClick={() => moveTemplateItem(answer.itemId, 1)}
                           aria-label={`${answer.label || "이 항목"} 아래로 옮기기`}
-                          className="rounded-lg px-1.5 py-0.5 text-sm text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+                          className="lab-move-button"
                         >
                           ▼
                         </button>
@@ -1779,7 +1770,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
                         }}
                         className={`rounded-2xl border-2 p-3 space-y-2 shadow-sm transition-opacity ${cardTone} ${isDragging ? "opacity-50" : ""}`}
                       >
-                        <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center justify-between gap-2">
                           {isTeacherItem ? (
                             <p className="text-base font-semibold text-gray-800 flex-1 leading-relaxed">{answer.label}</p>
                           ) : isSharedQuestion ? (
@@ -1799,9 +1790,9 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
                                 ? excludeTemplateItem(answer.itemId)
                                 : removeTemplateItem(answer.itemId))}
                               aria-label={`${answer.label || "이 항목"} 항목 빼기`}
-                              className="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                              className="lab-move-button lab-move-button--remove"
                             >
-                              × 빼기
+                              빼기
                             </button>
                           )}
                         </div>
@@ -1890,7 +1881,7 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
               disabled={outlineManualSaving || outlineSubmitting}
               className="shrink-0 rounded-2xl border-2 border-orange-200 bg-white px-4 py-2.5 text-sm font-bold text-orange-500 hover:border-orange-300 hover:bg-orange-50 disabled:opacity-40 transition-colors"
             >
-              {outlineManualSaving ? "저장 중..." : "임시 저장 💾"}
+              {outlineManualSaving ? "저장 중..." : "임시 저장"}
             </button>
           </div>
 
@@ -1902,12 +1893,12 @@ export default function ActivityPage({ params }: { params: Promise<{ id: string 
               disabled={answeredCount === 0}
               className="w-full rounded-3xl border-2 border-orange-300 bg-white py-4 text-base font-bold text-orange-600 hover:border-orange-400 hover:bg-orange-50 disabled:opacity-40 transition-colors"
             >
-              내가 짠 개요 보기 👀
+              내가 짠 개요 보기
             </button>
             <button
               onClick={handleOutlineSectionSubmit}
               disabled={outlineSubmitting || answeredCount === 0}
-              className="w-full py-4 bg-orange-400 text-white rounded-3xl font-bold text-base hover:bg-orange-500 disabled:opacity-40 transition-colors shadow-lg"
+              className="w-full py-4 bg-orange-400 text-white rounded-3xl font-bold text-base hover:bg-orange-500 disabled:opacity-40 transition-colors shadow-xs"
             >
               {outlineSubmitting ? "개요 만드는 중..." : "개요 완성하기 →"}
             </button>

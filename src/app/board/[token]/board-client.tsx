@@ -175,7 +175,6 @@ export function OutlineBoardClient({
 
       {students.length === 0 ? (
         <section className="outline-board__empty lab-panel">
-          <p className="text-4xl" aria-hidden="true">🌱</p>
           <p className="font-bold text-[var(--ui-ink)]">아직 제출한 개요가 없어요</p>
           <p className="text-[var(--ui-ink-muted)]">친구가 개요를 제출하면 1분 안에 여기에 나타나요.</p>
         </section>
@@ -229,7 +228,7 @@ function BoardHeader({
   return (
     <header className="outline-board__header lab-panel">
       <div className="min-w-0">
-        <p className="outline-board__eyebrow">🌱 친구 개요 모음</p>
+        <p className="outline-board__eyebrow">친구 개요 모음</p>
         <h1 className="outline-board__title">「{board.topic}」</h1>
         {deadline && (
           <p className={`outline-board__deadline${remaining?.urgent ? " outline-board__deadline--urgent" : ""}`}>

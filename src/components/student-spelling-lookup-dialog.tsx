@@ -184,7 +184,6 @@ export function StudentSpellingLookupDialog({
       >
         <header className="lab-spelling-lookup__header">
           <div className="lab-spelling-lookup__heading">
-            <span aria-hidden="true">📖</span>
             <div>
               <small>나의 맞춤법 수첩</small>
               <h2 id={titleId}>맞춤법 찾아보기</h2>
@@ -226,7 +225,7 @@ export function StudentSpellingLookupDialog({
                 autoCorrect="off"
                 enterKeyHint="search"
               />
-              <button type="submit" disabled={!query.trim()}>🔎 찾기</button>
+              <button type="submit" disabled={!query.trim()}>찾기</button>
             </div>
           </form>
 
@@ -292,7 +291,6 @@ export function StudentSpellingLookupDialog({
 
             {sourcesLoaded && searchedQuery && results.length === 0 ? (
               <div className="lab-spelling-lookup__empty">
-                <span aria-hidden="true">🔎</span>
                 <strong>수첩에서 관련 규칙을 찾지 못했어요.</strong>
                 <p>낱말이나 짧은 표현으로 다시 찾거나 국립국어원 사전에서 확인해 보세요.</p>
                 <a href={createOfficialDictionarySearchUrl(searchedQuery)} target="_blank" rel="noreferrer">

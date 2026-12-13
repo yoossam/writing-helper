@@ -117,30 +117,20 @@ type OneLineShareDraft = {
   max_reactions_per_student: string;
 };
 
-const ACTIVITY_META: Record<ActivityType, { emoji: string; tone: string; summary: string }> = {
+const ACTIVITY_META: Record<ActivityType, { summary: string }> = {
   outline_builder: {
-    emoji: "📝",
-    tone: "from-indigo-50 via-white to-blue-50",
     summary: "처음·가운데·끝 개요 틀에 내용을 채우며 글의 흐름을 직접 구성해 보는 활동",
   },
   question_generator: {
-    emoji: "❓",
-    tone: "from-emerald-50 via-white to-teal-50",
     summary: "직접 질문을 만들거나 질문 카드를 참고해 오늘 주제에 맞는 질문을 만드는 활동",
   },
   question_voting: {
-    emoji: "🗳️",
-    tone: "from-amber-50 via-white to-orange-50",
     summary: "질문 후보 중에서 가장 좋은 질문을 고르는 활동",
   },
   one_line_share: {
-    emoji: "💬",
-    tone: "from-rose-50 via-white to-pink-50",
     summary: "핵심단어를 이용한 문장 만들기 활동",
   },
   hanja_writing: {
-    emoji: "📜",
-    tone: "from-amber-50 via-white to-orange-50",
     summary: "단어 속 한자의 뜻을 살피고, 그 단어를 활용해 한 문장을 만들어 친구와 나누는 활동",
   },
 };
@@ -176,16 +166,16 @@ function LabGuideButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="shrink-0 rounded-full border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-50"
+        className="lab-button"
       >
-        ❓ 활동 도움말
+        활동 도움말
       </button>
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-xs">
           <div className="my-8 w-full max-w-4xl rounded-3xl bg-white shadow-2xl">
             <div className="sticky top-0 z-10 flex items-center justify-between rounded-t-3xl border-b border-gray-100 bg-white px-6 py-4">
-              <h2 className="text-base font-bold text-gray-900">📖 글쓰기 연구소 도움말</h2>
+              <h2 className="text-base font-bold text-gray-900">글쓰기 연구소 도움말</h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -202,7 +192,7 @@ function LabGuideButton() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-xl bg-gray-800 px-5 py-2 text-sm font-bold text-white hover:bg-gray-900"
+                className="rounded-xl bg-indigo-700 px-5 py-2 text-sm font-bold text-white hover:bg-indigo-600"
               >
                 닫기
               </button>
@@ -222,60 +212,26 @@ function ActivitySelectionScreen({ classId }: { classId: string }) {
           ← {classId ? "학급으로" : "대시보드로"}
         </Link>
 
-        <div className="lab-panel lab-panel--raised overflow-hidden">
-          {/* 헤더 */}
-          <div className="px-6 py-4 bg-gradient-to-r from-slate-50 via-white to-indigo-50 border-b border-gray-100">
-            <div className="flex items-center justify-between gap-3 flex-wrap">
-              <div>
-                <p className="text-sm font-semibold text-indigo-600">Step 1</p>
-                <h1 className="mt-0.5 text-xl font-bold text-gray-800">어떤 활동을 시작할까요?</h1>
-              </div>
-              <div className="flex items-center gap-3">
-                <p className="text-sm text-gray-400">활동을 고르면 각 활동에 맞는 설정 화면이 열립니다</p>
-                <LabGuideButton />
-              </div>
-            </div>
-          </div>
-
+        <div className="lab-page-heading">
           <div>
-            <section className="p-5">
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-lg">📦</span>
-                  <h2 className="text-sm font-bold text-gray-800 truncate">글쓰기 활동 꾸러미</h2>
-                  <span className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600">
-                    {WRITING_BUNDLE_DEFINITIONS.length}개
-                  </span>
-                </div>
-                <span className="shrink-0 text-xs font-semibold text-indigo-500 bg-indigo-50 px-2 py-0.5 rounded-full">바로 사용</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {WRITING_BUNDLE_DEFINITIONS.map((activity) => {
-                  const meta = ACTIVITY_META[activity.id];
-                  return (
-                    <Link
-                      key={activity.id}
-                      href={`/dashboard/room/new?class_id=${classId}&activity_type=${activity.id}`}
-                      className={`flex flex-col rounded-2xl border border-gray-200/90 bg-gradient-to-br ${meta.tone} p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:border-indigo-300 group`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="text-2xl">{meta.emoji}</span>
-                      </div>
-                      <h3 className="mt-3 text-base font-bold text-gray-800 group-hover:text-indigo-700 transition-colors">{activity.label}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-gray-600 flex-1">{meta.summary}</p>
-                      <div className="mt-4 pt-3 border-t border-gray-200/60 flex items-center justify-between">
-                        <span className="text-sm font-semibold text-gray-400">활동 개설</span>
-                        <span className="inline-flex items-center gap-1 bg-indigo-600 group-hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-2xs transition-all">
-                          선택하기 →
-                        </span>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
+            <h1>어떤 활동을 시작할까요?</h1>
+            <p>활동을 고르면 그 활동에 맞는 설정 화면이 열려요.</p>
           </div>
+          <LabGuideButton />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {WRITING_BUNDLE_DEFINITIONS.map((activity) => (
+            <Link
+              key={activity.id}
+              href={`/dashboard/room/new?class_id=${classId}&activity_type=${activity.id}`}
+              className="lab-panel lab-pick-card"
+            >
+              <h2>{activity.label}</h2>
+              <p>{ACTIVITY_META[activity.id].summary}</p>
+              <span aria-hidden="true">만들기 ›</span>
+            </Link>
+          ))}
         </div>
       </div>
     </main>
@@ -306,20 +262,14 @@ function PageShell({
           </Link>
         </div>
 
-        <div className="lab-panel lab-panel--raised mt-4 overflow-hidden">
-          <div className={`px-8 py-8 bg-gradient-to-r ${meta.tone} border-b border-gray-100`}>
-            <div className="flex items-start gap-4">
-              <span className="text-5xl">{meta.emoji}</span>
-              <div>
-                <p className="text-sm font-semibold text-indigo-600">선택한 활동</p>
-                <h1 className="mt-1 text-3xl font-bold text-gray-800">{activity.label}</h1>
-                <p className="mt-2 text-base text-gray-600">{meta.summary}</p>
-              </div>
-            </div>
+        <div className="lab-page-heading mt-4">
+          <div>
+            <h1>{activity.label}</h1>
+            <p>{meta.summary}</p>
           </div>
-
-          <div className="p-6 sm:p-8">{children}</div>
         </div>
+
+        <div className="lab-panel p-6 sm:p-8">{children}</div>
       </div>
     </main>
   );
@@ -699,7 +649,7 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
             draft.student_editable !== false ? "border-indigo-500 bg-indigo-50/70" : "border-gray-200 bg-white hover:border-gray-300"
           }`}>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-gray-800">✏️ 학생이 고쳐 쓰기</span>
+              <span className="text-sm font-bold text-gray-800">학생이 고쳐 쓰기</span>
               <input
                 type="radio"
                 name="student_editable"
@@ -718,7 +668,7 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
             draft.student_editable === false ? "border-indigo-500 bg-indigo-50/70" : "border-gray-200 bg-white hover:border-gray-300"
           }`}>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-gray-800">📋 선생님 틀 그대로</span>
+              <span className="text-sm font-bold text-gray-800">선생님 틀 그대로</span>
               <input
                 type="radio"
                 name="student_editable"
@@ -746,7 +696,7 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
           className="mt-1 h-5 w-5 shrink-0 text-indigo-500"
         />
         <span className="flex flex-col gap-1">
-          <span className="text-sm font-bold text-gray-800">👀 학생들이 제출한 개요를 친구들과 함께 보기</span>
+          <span className="text-sm font-bold text-gray-800">학생들이 제출한 개요를 친구들과 함께 보기</span>
           <span className="text-sm leading-relaxed text-gray-600">
             제출한 개요를 번호·이름과 함께 모아 보여 주는 페이지와 <strong>샘링크 짧은 주소(1주)</strong>를 만들어요.
             친구들과 돌려 보며 토의할 때 씁니다. 학생은 <strong>아지트 학생 대시보드(글쓰기 연구소)</strong>에서 바로 열거나,
@@ -898,7 +848,7 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
           <div className="rounded-2xl border border-sky-200 bg-sky-50/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-sm font-bold text-sky-700">✍️ 학생이 만든 질문 직접 가져오기</p>
+                <p className="text-sm font-bold text-sky-700">학생이 만든 질문 직접 가져오기</p>
                 <p className="mt-0.5 text-sm text-sky-700/80">
                   정리 창에서 선생님 개요용과 학생이 직접 불러볼 질문을 나눠 담아요.
                 </p>
@@ -956,11 +906,11 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
 
                     <div className="mt-4 grid gap-2 sm:grid-cols-2">
                       <div className="rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2.5">
-                        <strong className="text-sm text-indigo-900">🧩 개요에 미리 넣기</strong>
+                        <strong className="text-sm text-indigo-900">개요에 미리 넣기</strong>
                         <p className="mt-0.5 text-sm text-indigo-700">학생이 개요를 열면 질문이 처음부터 보입니다.</p>
                       </div>
                       <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2.5">
-                        <strong className="text-sm text-emerald-900">🙋 학생이 직접 고르기</strong>
+                        <strong className="text-sm text-emerald-900">학생이 직접 고르기</strong>
                         <p className="mt-0.5 text-sm text-emerald-700">학생이 친구 질문 불러오기에서 필요할 때 고릅니다.</p>
                       </div>
                     </div>
@@ -1039,8 +989,8 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
                     {visibleGeneratorQuestions.length > 0 && (
                       <div className="mb-2 hidden grid-cols-[minmax(0,1fr)_9rem_9rem_5.5rem] gap-2 px-3 text-sm font-bold text-gray-500 lg:grid">
                         <span>질문 문장</span>
-                        <span className="text-center text-indigo-700">🧩 개요에 미리</span>
-                        <span className="text-center text-emerald-700">🙋 학생이 선택</span>
+                        <span className="text-center text-indigo-700">개요에 미리</span>
+                        <span className="text-center text-emerald-700">학생이 선택</span>
                         <span className="text-center">사용 안 함</span>
                       </div>
                     )}
@@ -1183,7 +1133,7 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
           <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-sm font-bold text-amber-700">💬 친구들이 고른 좋은 질문 가져오기</p>
+                <p className="text-sm font-bold text-amber-700">친구들이 고른 좋은 질문 가져오기</p>
                 <p className="mt-0.5 text-sm text-amber-700/80">
                   `좋은 질문 고르기`에서 표를 받은 질문을 개요 항목으로 넣을 수 있어요.
                 </p>
@@ -1273,7 +1223,7 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
                 disabled={!!aiEnhancing}
                 className="text-sm text-indigo-400 hover:text-indigo-600 disabled:opacity-40 border border-indigo-200 rounded-lg px-2 py-1 transition-colors"
               >
-                {aiEnhancing === key ? "AI 보완 중..." : "✨ AI 항목 추가"}
+                {aiEnhancing === key ? "AI 보완 중..." : "AI 항목 추가"}
               </button>
             </div>
             <div className="space-y-3">
@@ -1320,7 +1270,6 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
 
       {saving && (
         <div className="bg-indigo-50 rounded-xl p-4 text-center">
-          <div className="text-2xl mb-2 animate-spin inline-block">⚙️</div>
           <p className="text-indigo-700 font-medium text-base">활동을 시작하고 있어요...</p>
         </div>
       )}
@@ -1331,7 +1280,7 @@ function OutlineBuilderSetup({ classId }: { classId: string }) {
         disabled={saving}
         className="w-full py-4 bg-indigo-500 text-white rounded-xl font-bold text-lg hover:bg-indigo-600 disabled:opacity-50 transition-colors"
       >
-        {saving ? "시작 중..." : "🚀 활동 시작하기"}
+        {saving ? "시작 중..." : "활동 시작하기"}
       </button>
     </div>
   );
@@ -1502,7 +1451,6 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
         {/* 1. 기본 정보 */}
         <div className="bg-white rounded-3xl border border-gray-200/90 shadow-sm p-6 sm:p-7 space-y-4">
           <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
-            <span className="text-xl">📌</span>
             <h2 className="text-base font-bold text-gray-800">활동 기본 정보</h2>
           </div>
 
@@ -1538,7 +1486,6 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
         <div className="bg-white rounded-3xl border border-gray-200/90 shadow-sm p-6 sm:p-7 space-y-5">
           <div className="flex items-center justify-between border-b border-gray-100 pb-3">
             <div className="flex items-center gap-2">
-              <span className="text-xl">🎯</span>
               <div>
                 <h2 className="text-base font-bold text-gray-800">질문 작성 방식 선택</h2>
                 <p className="text-sm text-gray-500 mt-0.5">학생들에게 어떤 방식으로 질문을 만들게 할지 선택하세요.</p>
@@ -1558,7 +1505,6 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl">✍️</span>
                   <input
                     type="radio"
                     name="generator_mode"
@@ -1588,7 +1534,6 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl">🃏</span>
                   <input
                     type="radio"
                     name="generator_mode"
@@ -1625,7 +1570,6 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl">✨</span>
                   <input
                     type="radio"
                     name="generator_mode"
@@ -1652,7 +1596,7 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
           {draft.mode === "direct" && (
             <div className="rounded-2xl bg-sky-50/60 border border-sky-100 p-4 space-y-2.5">
               <label className="block text-sm font-bold text-sky-800">
-                ✍️ 학생에게 전달할 질문 작성 가이드 <span className="text-sm font-normal text-sky-600">(선택)</span>
+                학생에게 전달할 질문 작성 가이드 <span className="text-sm font-normal text-sky-600">(선택)</span>
               </label>
               <textarea
                 rows={3}
@@ -1672,7 +1616,7 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
             <div className="rounded-2xl bg-violet-50/60 border border-violet-100 p-4 space-y-3.5">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <p className="text-sm font-bold text-violet-800">🃏 제공할 질문 카드 묶음 선택</p>
+                  <p className="text-sm font-bold text-violet-800">제공할 질문 카드 묶음 선택</p>
                   <p className="text-sm text-violet-600 mt-0.5">
                     총 {availableCardSets.length}개 묶음 중 {draft.selectedCardSetIds.length}개 선택됨
                   </p>
@@ -1751,7 +1695,7 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
                         className="shrink-0 text-sm font-medium text-violet-600 hover:text-violet-800 bg-violet-50 hover:bg-violet-100 px-2 py-1 rounded-lg transition-colors"
                         title="질문 세부 내용 보기"
                       >
-                        👁️ 보기
+                        보기
                       </button>
                     </div>
                   );
@@ -1765,7 +1709,7 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
             <div className="rounded-2xl bg-emerald-50/60 border border-emerald-100 p-4 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div>
-                  <p className="text-sm font-bold text-emerald-800">✨ AI 질문 카드 고르기</p>
+                  <p className="text-sm font-bold text-emerald-800">AI 질문 카드 고르기</p>
                   <p className="text-sm text-emerald-600 mt-0.5">
                     고른 카드가 학생 화면에 그대로 보입니다. 학생은 카드를 힌트 삼아 <strong>자기 질문</strong>을 씁니다.
                   </p>
@@ -1796,7 +1740,7 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
                     disabled={generatingAi}
                     className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-sm font-bold shadow-2xs transition-all active:scale-95 disabled:opacity-50"
                   >
-                    {generatingAi ? "🧠 생성 중..." : `✨ AI 질문 카드 ${aiCount}개 만들기`}
+                    {generatingAi ? "생성 중..." : `AI 질문 카드 ${aiCount}개 만들기`}
                   </button>
                   <button
                     type="button"
@@ -1817,7 +1761,7 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
                 <div className="rounded-xl border border-dashed border-emerald-200 bg-white/70 p-6 text-center">
                   <p className="text-sm font-semibold text-emerald-800">아직 추천된 질문이 없습니다.</p>
                   <p className="mt-1 text-sm text-gray-500">
-                    위의 <strong>[✨ AI 질문 카드 {aiCount}개 만들기]</strong> 버튼을 누르면 오늘 주제에 맞는 질문 카드가 만들어집니다.
+                    위의 <strong>[AI 질문 카드 {aiCount}개 만들기]</strong> 버튼을 누르면 오늘 주제에 맞는 질문 카드가 만들어집니다.
                   </p>
                 </div>
               ) : (
@@ -1976,7 +1920,7 @@ function QuestionGeneratorSetup({ classId }: { classId: string }) {
           disabled={saving}
           className="w-full py-4 bg-sky-600 hover:bg-sky-700 text-white rounded-2xl font-bold text-lg shadow-md transition-all active:scale-[0.99] disabled:opacity-50"
         >
-          {saving ? "활동 생성 중..." : "🚀 질문 만들기 활동 시작"}
+          {saving ? "활동 생성 중..." : "질문 만들기 활동 시작"}
         </button>
       </form>
 
@@ -2081,9 +2025,8 @@ function NewCardSetModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
       <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-violet-100 bg-gradient-to-r from-violet-50 to-indigo-50 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-violet-100 px-6 py-4">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">🃏</span>
             <div>
               <h3 className="text-base font-bold text-gray-900">새 질문 카드 만들기</h3>
               <p className="text-sm text-gray-500">완성된 질문이 아니라, 학생이 질문을 만들 관점을 주는 문장을 씁니다.</p>
@@ -2105,7 +2048,6 @@ function NewCardSetModal({
                 className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-violet-300"
               />
               <p className={`mt-1.5 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${area.chip.bg} ${area.chip.text} ${area.chip.border}`}>
-                <span>{area.emoji}</span>
                 <span>{area.label} 카테고리로 묶여요</span>
               </p>
             </div>
@@ -2129,7 +2071,7 @@ function NewCardSetModal({
                 disabled={generating}
                 className="rounded-xl bg-emerald-600 px-3 py-1.5 text-sm font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
               >
-                {generating ? "🧠 만드는 중..." : "✨ AI로 5장 만들기"}
+                {generating ? "만드는 중..." : "AI로 5장 만들기"}
               </button>
             </div>
             <textarea
@@ -2175,9 +2117,8 @@ function CardSetDetailModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
       <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-gray-100 overflow-hidden">
-        <div className="px-6 py-4 bg-gradient-to-r from-violet-50 to-indigo-50 border-b border-violet-100 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-violet-100 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">🃏</span>
             <div>
               <h3 className="font-bold text-gray-900 text-base">{cardSet.label}</h3>
               <p className="text-sm text-gray-500">{cardSet.description || "질문 카드 묶음"}</p>
@@ -2531,7 +2472,7 @@ function QuestionVotingSetup({ classId }: { classId: string }) {
                             className="ml-2 rounded-full bg-violet-100 px-2 py-0.5 text-xs font-bold text-violet-700"
                             title="학생 투표 화면에는 누가 냈는지 보이지 않아요."
                           >
-                            👩‍🏫 선생님 질문
+                            선생님 질문
                           </span>
                         )}
                       </span>
@@ -2627,7 +2568,7 @@ function QuestionVotingSetup({ classId }: { classId: string }) {
           disabled={saving || loadingSourceRooms || sourceRooms.length === 0 || includedQuestionCount === 0}
           className="w-full py-4 bg-amber-500 text-white rounded-xl font-bold text-lg hover:bg-amber-600 disabled:opacity-50 transition-colors"
         >
-          {loadingSourceRooms ? "질문 목록 불러오는 중..." : saving ? "시작 중..." : "🚀 좋은 질문 고르기 활동 시작"}
+          {loadingSourceRooms ? "질문 목록 불러오는 중..." : saving ? "시작 중..." : "좋은 질문 고르기 활동 시작"}
         </button>
       </form>
     </>
@@ -2760,7 +2701,7 @@ function OneLineShareSetup({ classId }: { classId: string }) {
           disabled={saving}
           className="w-full py-4 bg-rose-500 text-white rounded-xl font-bold text-lg hover:bg-rose-600 disabled:opacity-50 transition-colors"
         >
-          {saving ? "시작 중..." : "🚀 한줄모아 활동 시작"}
+          {saving ? "시작 중..." : "한줄모아 활동 시작"}
         </button>
       </form>
     </>
@@ -2819,7 +2760,6 @@ function TopicFields({
           className="w-full px-5 py-4 text-base text-gray-900 placeholder:text-gray-400 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 resize-none"
         />
 	        <div className="mt-2 flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
-	          <span className="text-amber-500 text-base shrink-0 mt-0.5">💡</span>
 	          <p className="text-sm text-amber-700 leading-relaxed">{hint}</p>
 	        </div>
         <p className="mt-2 text-sm font-medium text-emerald-600">
@@ -2876,27 +2816,27 @@ function parseActivityType(value: string | null): ActivityType | null {
 
 function subjectLabel(type: string) {
   const map: Record<string, string> = {
-    "생활문": "📖 생활문",
-    "일기": "📓 일기",
-    "편지": "✉️ 편지",
-    "독서감상문": "📚 독서감상문",
-    "기행문": "🗺️ 기행문",
-    "관찰기록문": "🔬 관찰기록문",
-    "이야기 글": "🌈 이야기 글",
-    "설명하는 글": "🔍 설명하는 글",
-    "주장하는 글": "💬 주장하는 글",
-    "소개하는 글": "🙋 소개하는 글",
-    "동시": "🎵 동시",
-    "보고서": "📋 보고서",
+    "생활문": "생활문",
+    "일기": "일기",
+    "편지": "편지",
+    "독서감상문": "독서감상문",
+    "기행문": "기행문",
+    "관찰기록문": "관찰기록문",
+    "이야기 글": "이야기 글",
+    "설명하는 글": "설명하는 글",
+    "주장하는 글": "주장하는 글",
+    "소개하는 글": "소개하는 글",
+    "동시": "동시",
+    "보고서": "보고서",
   };
   return map[type] ?? type;
 }
 
 function gradeLabel(grade: string) {
   const map: Record<string, string> = {
-    "저학년": "🌱 저학년",
-    "중학년": "🌿 중학년",
-    "고학년": "🌳 고학년",
+    "저학년": "저학년",
+    "중학년": "중학년",
+    "고학년": "고학년",
   };
   return map[grade] ?? grade;
 }

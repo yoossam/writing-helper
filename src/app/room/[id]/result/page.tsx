@@ -191,7 +191,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
   if (!loaded) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 flex items-center justify-center">
+      <div className="lab-student-page min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="text-5xl mb-4 animate-bounce">⏳</div>
           <p className="text-gray-500">결과를 불러오고 있어요...</p>
@@ -202,9 +202,8 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
   if (loadError) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 flex items-center justify-center p-4">
-        <div className="w-full max-w-sm rounded-3xl bg-white p-8 text-center shadow-xl">
-          <div className="mb-4 text-5xl" aria-hidden="true">🔒</div>
+      <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+        <div className="w-full max-w-sm rounded-3xl bg-white p-8 text-center shadow-xs">
           <h1 className="text-xl font-bold text-gray-800">결과를 열 수 없어요</h1>
           <p className="mt-3 text-sm text-gray-600">{loadError}</p>
           <Link
@@ -220,12 +219,11 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
   if (activityType === "question_generator" && questionSubmission) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-sky-50 to-cyan-100 p-4">
+      <div className="lab-student-page min-h-screen p-4">
         <div className="w-full max-w-[1200px] mx-auto pt-8 pb-16 space-y-4">
-          <div className="rounded-3xl bg-white p-6 shadow-xl">
+          <div className="rounded-3xl bg-white p-6 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="text-4xl">🃏</span>
                 <div>
                   <h1 className="text-2xl font-bold text-gray-800">질문 완성!</h1>
                   <p className="mt-1 text-sm text-gray-500">
@@ -246,7 +244,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
                   href={`/room/${roomId}/activity?session=${sessionId}&edit=1`}
                   className="rounded-2xl bg-sky-500 px-6 py-3 text-center font-bold text-white transition-colors hover:bg-sky-600"
                 >
-                  ✏️ 질문 고치기
+                  질문 고치기
                 </Link>
               </div>
             </div>
@@ -254,7 +252,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
           <div className="grid gap-4 lg:grid-cols-2">
           {questionSubmission.selections.map((selection, index) => (
-            <div key={selection.id} className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+            <div key={selection.id} className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-bold text-sky-600 uppercase tracking-wide">
@@ -292,10 +290,10 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
               copied ? "bg-green-500 text-white" : "bg-white text-sky-700 border border-sky-200 hover:bg-sky-50"
             }`}
           >
-            {copied ? "✅ 복사됐어요!" : "📋 내 질문 복사하기"}
+            {copied ? "복사됐어요!" : "내 질문 복사하기"}
           </button>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6">
+          <div className="bg-white rounded-3xl shadow-xs p-6">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-violet-500">우리 반 질문 함께 보기</p>
@@ -328,10 +326,9 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
   if (activityType === "question_voting" && questionVotingSubmission) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-violet-50 to-indigo-100 p-4">
+      <div className="lab-student-page min-h-screen p-4">
         <div className="max-w-2xl mx-auto pt-8 pb-16 space-y-4">
-          <div className="bg-white rounded-3xl shadow-xl p-6 text-center">
-            <div className="text-5xl mb-2">🗳️</div>
+          <div className="bg-white rounded-3xl shadow-xs p-6 text-center">
             <h1 className="text-2xl font-bold text-gray-800">좋은 질문 평가 완료!</h1>
             <p className="text-gray-500 mt-1 text-sm">
               <strong className="text-violet-600">{studentName}</strong>의{" "}
@@ -339,7 +336,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+          <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-violet-500">내가 고른 질문</p>
@@ -363,12 +360,12 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
               href={`/room/${roomId}/activity?session=${sessionId}&edit=1`}
               className="block w-full rounded-2xl border border-violet-200 bg-white py-4 text-center font-bold text-violet-700 transition-colors hover:bg-violet-50"
             >
-              ✏️ 선택 다시 수정하기
+              선택 다시 수정하기
             </Link>
           )}
 
           {questionVotingClosed && questionVotingRanking.length > 0 && (
-            <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+            <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wide text-violet-500">최종 결과</p>
@@ -398,10 +395,9 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
     }
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-rose-50 to-pink-100 p-4">
+      <div className="lab-student-page min-h-screen p-4">
         <div className="max-w-3xl mx-auto pt-8 pb-16 space-y-4">
-          <div className="bg-white rounded-3xl shadow-xl p-6 text-center">
-            <div className="text-5xl mb-2">💬</div>
+          <div className="bg-white rounded-3xl shadow-xs p-6 text-center">
             <h1 className="text-2xl font-bold text-gray-800">한줄모아</h1>
             <p className="text-gray-500 mt-1 text-sm">
               <strong className="text-rose-600">{studentName}</strong>의{" "}
@@ -409,7 +405,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+          <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-rose-500">내가 쓴 한 줄</p>
@@ -427,7 +423,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
           </div>
 
           {peerOneLineEntries.length > 0 && (
-            <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
+            <div className="bg-white rounded-3xl shadow-xs p-6 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wide text-rose-500">우리 반 한줄모아</p>
@@ -457,7 +453,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
             href={`/room/${roomId}/activity?session=${sessionId}&edit=1`}
             className="block w-full rounded-2xl border border-rose-200 bg-white py-4 text-center font-bold text-rose-700 transition-colors hover:bg-rose-50"
           >
-            ✏️ 한 줄 다시 수정하기
+            한 줄 다시 수정하기
           </Link>
 
         </div>
@@ -477,10 +473,9 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
     }
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 p-4">
+      <div className="lab-student-page min-h-screen p-4">
         <div className="max-w-3xl mx-auto pt-8 pb-16 space-y-4">
-          <div className="bg-white rounded-3xl shadow-xl p-6 text-center">
-            <div className="text-5xl mb-2">📜</div>
+          <div className="bg-white rounded-3xl shadow-xs p-6 text-center">
             <h1 className="text-2xl font-bold text-gray-800">문장 완성!</h1>
             <p className="text-gray-500 mt-1 text-sm">
               <strong className="text-amber-600">{studentName}</strong>의 한자 활용 문장
@@ -488,7 +483,7 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
           </div>
 
           {hanjaWritingEntry && (
-            <div className="bg-white rounded-3xl shadow-xl p-6">
+            <div className="bg-white rounded-3xl shadow-xs p-6">
               <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-bold text-amber-600">내가 만든 문장 ({card.word})</p>
@@ -517,14 +512,14 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
                 href={`/room/${roomId}/activity?session=${sessionId}&edit=1`}
                 className="mt-3 block w-full rounded-2xl border border-amber-200 bg-white py-3 text-center font-semibold text-amber-700 hover:bg-amber-50"
               >
-                ✏️ 문장 다시 수정하기
+                문장 다시 수정하기
               </Link>
             </div>
           )}
 
-          <div className="bg-white rounded-3xl shadow-xl p-6">
+          <div className="bg-white rounded-3xl shadow-xs p-6">
             {topHanjaEntries.length > 0 && (
-              <div className="mb-5 rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-4">
+              <div className="mb-5 rounded-3xl border border-amber-200 bg-white p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-500">Best 5</p>
@@ -611,9 +606,8 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
 
   if (outlineAnswers.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 flex items-center justify-center">
+      <div className="lab-student-page min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-5xl mb-4">📝</div>
           <p className="text-gray-500">아직 보여줄 결과가 없어요.</p>
         </div>
       </div>
@@ -629,9 +623,9 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
     .filter((group) => group.items.length > 0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 p-4">
+    <div className="lab-student-page min-h-screen p-4">
       <div className="w-full max-w-[1200px] mx-auto pt-8 pb-16 space-y-4">
-        <div className="bg-white rounded-3xl shadow-xl p-6 text-center">
+        <div className="bg-white rounded-3xl shadow-xs p-6 text-center">
           <div className="text-5xl mb-2">🎉</div>
           <h1 className="text-2xl font-bold text-gray-800">개요 완성!</h1>
           <p className="text-gray-500 mt-1 text-sm">
@@ -643,11 +637,11 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
         {/* 선생님이 친구 개요 모음을 켰을 때만 보인다(2026-10-10). */}
         <OutlineBoardLink sessionId={sessionId} roomId={roomId} variant="card" />
 
-        <div className="bg-white rounded-3xl shadow-xl overflow-hidden">
+        <div className="bg-white rounded-3xl shadow-xs overflow-hidden">
           {groupedAnswers.map(({ section, items }, sectionIndex) => (
             <div key={section} className={`p-5 ${sectionIndex < groupedAnswers.length - 1 ? "border-b border-gray-100" : ""}`}>
               <p className="text-xs font-bold text-orange-500 uppercase tracking-wide mb-3">
-                ✏️ {section}
+                {section}
               </p>
               <div className="space-y-3">
                 {items.map((item, i) => (
@@ -667,24 +661,24 @@ export default function StudentResultPage({ params }: { params: Promise<{ id: st
             copied ? "bg-green-500 text-white" : "bg-orange-400 text-white hover:bg-orange-500"
           }`}
         >
-          {copied ? "✅ 복사됐어요!" : "📋 개요 복사하기"}
+          {copied ? "복사됐어요!" : "개요 복사하기"}
         </button>
 
         {roomEnded ? (
           <p className="rounded-2xl border-2 border-gray-200 bg-gray-50 py-4 text-center font-bold text-gray-500">
-            🏁 활동이 끝나서 개요는 보기만 할 수 있어요
+            활동이 끝나서 개요는 보기만 할 수 있어요
           </p>
         ) : (
           <Link
             href={`/room/${roomId}/activity?session=${sessionId}&edit=1`}
             className="block w-full rounded-2xl border-2 border-orange-200 bg-white py-4 text-center font-bold text-orange-700 hover:bg-orange-50 transition-colors"
           >
-            ✏️ 개요 다시 만들기
+            개요 다시 만들기
           </Link>
         )}
 
         <p className="text-center text-sm text-gray-400">
-          이 개요를 보면서 글을 완성해봐요 ✍️
+          이 개요를 보면서 글을 완성해봐요
         </p>
       </div>
     </div>

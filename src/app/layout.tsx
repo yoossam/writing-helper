@@ -25,6 +25,21 @@ const a2z = localFont({
   ],
 });
 
+/*
+ * 화면 글꼴(메뉴·카드·단추) — 아지트와 같은 프리텐다드(2026-12-13, SIL OFL 1.1, fonts/pretendard/OFL.txt).
+ * 학생이 쓴 글은 위 에이투지체 그대로다(globals.css `--lab-font-writing`). 굵기 연결표는 아지트 design-system.css 의 'Pretendard UI' 와 같다.
+ */
+const pretendard = localFont({
+  variable: "--font-ui-soft",
+  display: "swap",
+  preload: false,
+  src: [
+    { path: "./fonts/pretendard/pretendard-400.woff2", weight: "1 500", style: "normal" },
+    { path: "./fonts/pretendard/pretendard-500.woff2", weight: "501 750", style: "normal" },
+    { path: "./fonts/pretendard/pretendard-600.woff2", weight: "751 1000", style: "normal" },
+  ],
+});
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -44,11 +59,11 @@ export default function RootLayout({
     <html
       lang="ko"
       suppressHydrationWarning
-      className={`${a2z.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${a2z.variable} ${pretendard.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         <div className="flex-1">{children}</div>
-        <footer className="border-t border-slate-200 bg-white px-4 py-4 text-center text-sm text-slate-500">
+        <footer className="lab-footer">
           상호명: 끄적끄적아지트 · 운영책임자: 유승현 · 문의:{" "}
           <a className="font-medium text-slate-600 underline-offset-2 hover:underline" href="mailto:yshgg@naver.com">
             yshgg@naver.com

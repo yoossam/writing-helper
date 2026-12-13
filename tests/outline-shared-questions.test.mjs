@@ -144,7 +144,7 @@ test("개요는 아지트와 같은 간격으로 자동 저장하고 임시 저�
 
   // 자동 저장만 두면 학생이 저장됐는지 알 수 없다. 직접 누르는 단추와 상태 표시가 함께 있어야 한다.
   assert.match(activityPage, /async function handleOutlineManualSave\(\)/);
-  assert.match(activityPage, /임시 저장 💾/);
+  assert.match(activityPage, /임시 저장/);
   assert.match(activityPage, /임시 저장 완료/);
 
   // 화면을 덮거나 떠날 때 마지막으로 한 번 남긴다 — 태블릿에서 가장 흔한 유실 경로다.
@@ -307,9 +307,9 @@ test("개요 짜기는 좋은 질문 고르기 방 없이 학생 질문을 교�
   assert.match(form, /role="dialog"/);
   assert.match(form, /학생 질문 정리/);
   assert.match(form, /toggleQuestionDestination/);
-  assert.match(form, /🧩 개요에 미리 넣기/);
+  assert.match(form, /개요에 미리 넣기/);
   assert.match(form, /학생이 개요를 열면 질문이 처음부터 보입니다/);
-  assert.match(form, /🙋 학생이 직접 고르기/);
+  assert.match(form, /학생이 직접 고르기/);
   assert.match(form, /친구 질문 불러오기/);
   assert.match(form, /질문 문장/);
   assert.match(form, /개요에 미리/);

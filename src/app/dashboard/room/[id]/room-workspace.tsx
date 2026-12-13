@@ -29,31 +29,21 @@ export function RoomWorkspace({
 
   return (
     <>
-      {/* 슬림 컴팩트 헤더 */}
-      <header className="rounded-2xl border border-gray-200/90 bg-white px-4 py-2.5 shadow-2xs">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <div className="flex items-center gap-1.5 shrink-0">
-              {statusSlot}
-              {chipsSlot}
-            </div>
-            <h1 className="text-base sm:text-lg font-black text-gray-800 truncate">{room.title}</h1>
-            {room.topic && (
-              <span className="text-sm text-gray-500 font-medium truncate hidden sm:inline">
-                주제: {room.topic}
-              </span>
-            )}
-          </div>
+      {/* 제목은 카드 없이 바탕 위에 — 아지트 교사 화면과 같은 자리·크기 */}
+      <div className="lab-room-heading">
+        <h1>{room.title}</h1>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {statusSlot}
+          {chipsSlot}
         </div>
-      </header>
+        {room.topic && <p>주제: {room.topic}</p>}
+      </div>
 
       {/* 좌우 2단 분할 레이아웃 (좌측 내용, 우측 20명 학생 현황) */}
       <div className="mt-3 grid gap-3.5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] items-start">
         {/* 좌측: 활동 내용 */}
         <div className="space-y-2 min-w-0">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500">📋 활동 내용</h2>
-          </div>
+          <h2 className="lab-section-title">활동 내용</h2>
           {renderDetail ? (
             renderDetail({
               activityType: room.activityType as ActivityType,
@@ -76,9 +66,7 @@ export function RoomWorkspace({
 
         {/* 우측: 참여 현황 */}
         <div className="space-y-2 min-w-0">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500">👥 학생 활동 현황</h2>
-          </div>
+          <h2 className="lab-section-title">학생 활동 현황</h2>
           {participationSlot}
         </div>
       </div>

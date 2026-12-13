@@ -162,7 +162,7 @@ export default async function TeacherResultPage({
 
               {questionVotingRanking.length > 0 && (
                 <div className="bg-white rounded-2xl border border-violet-100 p-6">
-                  <h2 className="font-bold text-violet-800 mb-4">📊 현재 좋은 질문 득표 결과</h2>
+                  <h2 className="font-bold text-violet-800 mb-4">현재 좋은 질문 득표 결과</h2>
                   <div className="space-y-4">
                     <QuestionVotingTopRanks ranking={questionVotingRanking} />
                     <QuestionVotingCompactList ranking={questionVotingRanking} />
@@ -193,7 +193,7 @@ export default async function TeacherResultPage({
 
               {oneLineShareEntries.length > 0 && (
                 <div className="bg-white rounded-2xl border border-rose-100 p-6 space-y-4">
-                  <h2 className="font-bold text-rose-800">💬 현재 한줄모아 반응 결과</h2>
+                  <h2 className="font-bold text-rose-800">현재 한줄모아 반응 결과</h2>
                   <OneLineShareTopRanks entries={oneLineShareEntries} showStudentName />
                   <OneLineShareBoard entries={oneLineShareEntries} showStudentName />
                 </div>
@@ -255,7 +255,7 @@ export default async function TeacherResultPage({
 
           {!isQuestionGenerator && !isQuestionVoting && !isOneLineShare && !isHanjaWriting && (
           <div>
-            <h2 className="font-bold text-gray-700 mb-3">📝 학생이 쓴 개요</h2>
+            <h2 className="font-bold text-gray-700 mb-3">학생이 쓴 개요</h2>
             <OutlineAnswersView answers={session.answers} />
           </div>
           )}

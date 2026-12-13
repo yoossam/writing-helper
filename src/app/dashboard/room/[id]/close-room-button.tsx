@@ -39,7 +39,7 @@ export function CloseRoomButton({
       {confirming && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" role="dialog" aria-modal="true" aria-labelledby="close-room-title">
           <div className="w-full max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-xl">
-            <h2 id="close-room-title" className="text-lg font-bold text-gray-800">🏁 활동을 종료할까요?</h2>
+            <h2 id="close-room-title" className="text-lg font-bold text-gray-800">활동을 종료할까요?</h2>
             <ul className="space-y-2 text-sm leading-relaxed text-gray-700">
               {isOutlineBuilder ? (
                 <>

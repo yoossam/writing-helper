@@ -194,10 +194,10 @@ test("교사용 공통 셸은 아지트의 전체 폭과 글자 계단을 따른
   const shellEnd = globals.indexOf("@media (prefers-reduced-motion: reduce)", shellStart);
   const shellStyles = globals.slice(shellStart, shellEnd);
 
-  assert.match(shellStyles, /\.lab-shell__header,[\s\S]*width:\s*100%;[\s\S]*padding-inline:\s*clamp\(24px,\s*1\.5vw,\s*48px\)/);
+  // 2026-12-13 선생님: 연구소도 아지트와 같은 방향으로 — 위 메뉴 대신 왼쪽 세로 칸. 폭은 아지트 교사 화면과 같은 값.
+  assert.match(shellStyles, /\.lab-shell__side\s*\{[^}]*position:\s*sticky;[^}]*width:\s*clamp\(220px,\s*17vw,\s*320px\)/);
   assert.doesNotMatch(shellStyles, /width:\s*min\(100%\s*-\s*32px,\s*1280px\)/);
-  assert.match(shellStyles, /@media \(max-width:\s*1023px\)[\s\S]*\.lab-shell__header,[\s\S]*padding-inline:\s*16px/);
-  assert.match(shellStyles, /@media \(max-width:\s*1023px\)[\s\S]*\.lab-shell__nav\s*\{[\s\S]*padding-inline:\s*8px/);
+  assert.match(shellStyles, /@media \(max-width:\s*1023px\)[\s\S]*\.lab-shell__side\s*\{[^}]*width:\s*100%/);
   assert.match(shellStyles, /@media \(max-width:\s*600px\)[\s\S]*\.lab-page__content\s*\{[\s\S]*padding-inline:\s*12px/);
 
   for (const selector of [
@@ -216,11 +216,10 @@ test("교사용 공통 셸은 아지트의 전체 폭과 글자 계단을 따른
   }
 });
 
-test("연구소 상단 메뉴는 PC에서 읽기 쉽고 모바일에서는 넘치지 않는다", () => {
-  assert.match(globals, /\.lab-shell__nav\s*\{[\s\S]*?min-height:\s*52px;[\s\S]*?gap:\s*var\(--ui-space-2\)/);
-  assert.match(globals, /\.lab-nav-link\s*\{[\s\S]*?min-height:\s*40px;[\s\S]*?padding-inline:\s*var\(--ui-space-5\);[\s\S]*?font-size:\s*var\(--text-base\)/);
-  assert.match(globals, /@media \(max-width:\s*767px\)[\s\S]*?\.lab-shell__nav\s*\{[\s\S]*?gap:\s*var\(--ui-space-1\)/);
-  assert.match(globals, /@media \(max-width:\s*767px\)[\s\S]*?\.lab-nav-link\s*\{[\s\S]*?min-height:\s*46px;[\s\S]*?padding-inline:\s*var\(--ui-space-3\);[\s\S]*?font-size:\s*var\(--text-sm\)/);
+test("연구소 왼쪽 메뉴는 PC에서 읽기 쉽고 좁은 화면에서는 한 줄로 눕는다", () => {
+  assert.match(globals, /\.lab-nav-link\s*\{[^}]*min-height:\s*42px;[^}]*font-size:\s*var\(--text-base\)/);
+  assert.match(globals, /@media \(max-width:\s*1023px\)[\s\S]*?\.lab-shell__nav\s*\{[^}]*flex-direction:\s*row;[^}]*overflow-x:\s*auto/);
+  assert.match(globals, /@media \(max-width:\s*1023px\)[\s\S]*?\.lab-nav-link\s*\{[^}]*min-height:\s*44px;[^}]*font-size:\s*var\(--text-sm\)/);
 });
 
 test("화면 폭은 정해진 셋 중 하나만 쓴다", () => {
@@ -290,26 +289,24 @@ test("읽는 문장에는 가장 작은 칸을 쓰지 않는다", () => {
   assert.deepEqual(offenders, [], `읽는 문장에 가장 작은 칸: ${offenders.slice(0, 3).join(" / ")}`);
 });
 
-test("연구소 상단 메뉴는 아지트와 같은 모양이다", () => {
+test("연구소 메뉴는 아지트 교사 왼쪽 메뉴와 같은 모양이다", () => {
   /*
-   * 2026-09-14 지적: 두 앱을 오갈 때 이질감이 있다.
-   * (옛 기록) 아지트의 업무 메뉴는 회색 줄 위에 흰 바탕이었다 — 2026-11-26 디자인 v2 로 채운 보라 알약이 됐다.
-   * `아이콘 + 이름` 모양이다. 연구소는 흰 줄에 연파랑이 칠해지고 글자가 1rem, 이름만 있었다.
+   * 2026-09-14 지적: 두 앱을 오갈 때 이질감이 있다. 2026-12-13 아지트가 왼쪽 세로 메뉴가 되어 같이 바꿨다
+   * (옛 기록: 11-26 에는 위 메뉴에 채운 보라 알약).
    *
-   * ⚠️ 아지트 쪽 원본은 `vibe_agit/src/components/teacher/TeacherDashboard.jsx` 의 메뉴 항목과
-   *    `TeacherDashboard.css` 다. 한쪽을 바꾸면 다른 쪽도 같이 바꾼다.
+   * ⚠️ 아지트 쪽 원본은 `vibe_agit/src/components/teacher/TeacherDashboard.css` 다. 한쪽을 바꾸면 다른 쪽도 같이 바꾼다.
    */
-  const linkStart = globals.indexOf(".lab-nav-link {");
-  const linkStyles = globals.slice(linkStart, globals.indexOf(".lab-nav-link[aria-current=\"page\"]::after", linkStart));
-  // 2026-11-26: 아지트 교사 상단 메뉴가 본문보다 한 단계 크게(넓은 화면 17px) — 연구소도 계단의 base(넓은 화면 17px)
-  assert.match(linkStyles, /font-size:\s*var\(--text-base\)/);
-  // 2026-11-26 아지트 교사 메뉴(디자인 v2)와 같게: 지금 자리는 주색으로 채운 알약 + 아래 줄, 메뉴 줄은 흰 띠, 머리말은 파스텔.
-  assert.match(linkStyles, /\[aria-current="page"\]\s*\{[^}]*background:\s*var\(--ui-primary\)/);
-  assert.match(linkStyles, /border-radius:\s*var\(--ui-radius-pill\)/);
-  assert.match(globals, /\.lab-shell__nav-wrap \{[^}]*background:\s*var\(--ui-surface\)/);
-  assert.match(globals, /\.lab-shell__chrome \{[^}]*background:\s*var\(--ui-mesh\)/);
+  assert.match(globals, /\.lab-nav-link\[aria-current="page"\]\s*\{[^}]*color:\s*var\(--ui-primary-ink\);[^}]*background:\s*var\(--ui-primary-soft\)/);
+  assert.match(layout, /className="lab-shell__side"/);
+  assert.match(layout, /className="lab-shell__body"/);
   // 아이콘은 뜻을 돕는 장식이라 화면 낭독에서는 숨긴다.
   assert.match(nav, /<LabIcon name=\{item\.icon\} \/>/); // 2026-11-26 이모지 → 아지트와 같은 선 아이콘(aria-hidden)
+});
+
+test("연구소 화면은 글꼴을 나눠 쓴다 — 화면은 프리텐다드, 학생 글은 에이투지체", () => {
+  // 2026-12-13 아지트와 같은 규칙. 학생이 쓰는 칸까지 화면 글꼴로 바뀌면 안 된다.
+  assert.match(globals, /\.lab-student textarea/);
+  assert.match(globals, /--font-ui-soft/);
 });
 
 test("연구소 본문 글꼴은 아지트와 같은 한글 글꼴을 앞에 둔다", async () => {

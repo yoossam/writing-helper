@@ -10,7 +10,6 @@ import {
 import AiGenerationModal from "./ai-generation-modal";
 import type { QuestionCardSet } from "@/features/activities/types";
 import {
-  OTHER_QUESTION_AREA,
   QUESTION_AREAS,
   getCardKeywordBadge,
   getQuestionAreaId,
@@ -29,8 +28,8 @@ type EditableQuestionCardSet = {
 
 // 카테고리 기준의 원본은 features/activities/question-generator/areas.ts 하나다(학생 화면과 같은 기준).
 const KEYWORD_TAGS = [
-  { id: "all", label: "전체", emoji: "🃏" },
-  ...QUESTION_AREAS.map((area) => ({ id: area.id as string, label: area.label, emoji: area.emoji })),
+  { id: "all", label: "전체" },
+  ...QUESTION_AREAS.map((area) => ({ id: area.id as string, label: area.label })),
 ] as const;
 
 function getCardCategory(label: string): string {
@@ -39,11 +38,6 @@ function getCardCategory(label: string): string {
 
 function getCardBadge(label: string): string {
   return getCardKeywordBadge(label);
-}
-
-function getKeywordColor(category: string): { bg: string; text: string; border: string; emoji: string } {
-  const area = QUESTION_AREAS.find((entry) => entry.id === category) ?? OTHER_QUESTION_AREA;
-  return { ...area.chip, emoji: area.emoji };
 }
 
 export default function SettingsPage() {
@@ -197,85 +191,36 @@ export default function SettingsPage() {
   return (
     <main className="lab-page">
       <div className="lab-page__content lab-page__content--medium space-y-6">
-        {/* 상단 헤더 */}
-        <div className="lab-panel lab-panel--raised p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <span className="text-4xl">🃏</span>
-            <div>
-              <h1 className="text-2xl font-bold text-gray-800">질문 카드 보관함</h1>
-              <p className="text-sm text-gray-500 mt-1">
-                질문의 핵심 키워드별로 카드를 정리하고, 학생들에게 제공할 질문 힌트 문장을 자유롭게 추가·수정할 수 있습니다.
-              </p>
-            </div>
+        {/* 제목은 바탕 위에. 카드 수는 제목 옆 한 줄이면 충분하다(전에는 색 상자 셋) */}
+        <div className="lab-page-heading">
+          <div>
+            <h1>질문 카드</h1>
+            <p>카드 {cardSets.length}개 · 질문 힌트 {totalPrompts}개. 학생에게 보여 줄 질문 힌트를 고치거나 더할 수 있어요.</p>
           </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6">
-            <div className="bg-indigo-50/60 border border-indigo-100 rounded-2xl p-4">
-              <p className="text-sm font-semibold text-indigo-700">질문 카드 묶음</p>
-              <p className="text-2xl font-bold text-indigo-950 mt-1">{cardSets.length}개</p>
-            </div>
-            <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-4">
-              <p className="text-sm font-semibold text-emerald-700">전체 질문 힌트</p>
-              <p className="text-2xl font-bold text-emerald-950 mt-1">{totalPrompts}개</p>
-            </div>
-            <div className="bg-amber-50/60 border border-amber-100 rounded-2xl p-4 col-span-2 sm:col-span-1">
-              <p className="text-sm font-semibold text-amber-700">핵심 키워드 분류</p>
-              <p className="text-2xl font-bold text-amber-950 mt-1">6대 영역 (100% 매핑)</p>
-            </div>
+          <div className="flex gap-2 flex-wrap">
+            <button type="button" onClick={addCardSet} className="lab-button">
+              + 새 카드 추가
+            </button>
+            <button type="button" onClick={() => setIsAiModalOpen(true)} className="lab-button lab-button--primary">
+              AI 질문 카드 생성
+            </button>
           </div>
         </div>
 
         {/* 액션 및 필터 바 */}
-        <div className="lab-panel lab-panel--raised p-6 sm:p-7 space-y-5">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🏷️</span>
-              <h2 className="text-lg font-bold text-gray-800">질문 키워드별 카드 목록</h2>
-              <span className="text-sm font-semibold text-gray-400">({filteredCardSets.length}개)</span>
-            </div>
-
-            <div className="flex gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={handleResetDefaultRoles}
-                disabled={resetting}
-                className="rounded-xl border border-rose-100 bg-rose-50/50 hover:bg-rose-50 text-rose-600 px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-all disabled:opacity-50"
-              >
-                {resetting ? "초기화 중..." : "🔄 기본값 되돌리기"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsAiModalOpen(true)}
-                className="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 text-sm font-bold shadow-2xs whitespace-nowrap transition-all"
-              >
-                ✨ AI 질문 카드 생성
-              </button>
-              <button
-                type="button"
-                onClick={addCardSet}
-                className="rounded-xl border border-gray-200 bg-white hover:bg-gray-50 px-3.5 py-2 text-sm font-semibold text-gray-700 whitespace-nowrap transition-colors"
-              >
-                + 새 카드 추가
-              </button>
-            </div>
-          </div>
-
+        <div className="lab-panel p-6 space-y-5">
           {/* 검색 및 키워드 탭 */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-y border-gray-100 py-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-1">
             {/* 키워드 필터 탭 */}
-            <div className="flex flex-wrap gap-1.5">
+            <div className="lab-chips lab-chips--on-card" role="group" aria-label="질문 키워드">
               {KEYWORD_TAGS.map((tag) => (
                 <button
                   key={tag.id}
                   type="button"
                   onClick={() => setActiveTag(tag.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                    activeTag === tag.id
-                      ? "bg-gray-800 text-white shadow-2xs"
-                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                  }`}
+                  aria-pressed={activeTag === tag.id}
                 >
-                  {tag.emoji} {tag.label}
+                  {tag.label}
                 </button>
               ))}
             </div>
@@ -306,9 +251,7 @@ export default function SettingsPage() {
           ) : (
             <div className="space-y-3">
               {filteredCardSets.map((card, index) => {
-                const category = getCardCategory(card.label);
                 const badge = getCardBadge(card.label);
-                const color = getKeywordColor(category);
 
                 return (
                   <div
@@ -324,8 +267,7 @@ export default function SettingsPage() {
                     {/* 카드 요약 헤더 바 */}
                     <div className="p-4 sm:p-5 flex items-center justify-between gap-3 flex-wrap">
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <span className={`text-xs font-bold px-2.5 py-1 rounded-xl border flex items-center gap-1 shrink-0 ${color.bg} ${color.text} ${color.border}`}>
-                          <span>{color.emoji}</span>
+                        <span className="lab-chip shrink-0 rounded-full">
                           <span>{badge}</span>
                         </span>
                         <div className="min-w-0 flex-1">
@@ -350,16 +292,16 @@ export default function SettingsPage() {
                             <button
                               type="button"
                               onClick={() => updateCardSet(card.id, { isExpanded: !card.isExpanded })}
-                              className="text-sm font-semibold px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-700 transition-colors"
+                              className="lab-text-button"
                             >
-                              {card.isExpanded ? "질문 접기 ▲" : "질문 보기 👁️"}
+                              {card.isExpanded ? "질문 접기" : "질문 보기"}
                             </button>
                             <button
                               type="button"
                               onClick={() => updateCardSet(card.id, { isEditing: true, isExpanded: true })}
-                              className="text-sm font-bold px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition-colors"
+                              className="lab-text-button"
                             >
-                              수정 ✏️
+                              수정
                             </button>
                           </>
                         ) : null}
@@ -368,7 +310,7 @@ export default function SettingsPage() {
                           type="button"
                           onClick={() => handleDeleteCardSet(card)}
                           disabled={deletingCardId === card.id}
-                          className="text-sm font-semibold px-2.5 py-1.5 rounded-xl text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors"
+                          className="lab-text-button lab-text-button--danger"
                         >
                           삭제
                         </button>
@@ -504,6 +446,16 @@ export default function SettingsPage() {
               })}
             </div>
           )}
+          <div className="flex justify-end border-t border-gray-100 pt-3">
+            <button
+              type="button"
+              onClick={handleResetDefaultRoles}
+              disabled={resetting}
+              className="lab-text-button lab-text-button--danger"
+            >
+              {resetting ? "되돌리는 중..." : "모든 카드를 기본값으로 되돌리기"}
+            </button>
+          </div>
         </div>
       </div>
 

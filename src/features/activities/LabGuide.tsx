@@ -58,8 +58,8 @@ export function LabGuide({ compact = false }: { compact?: boolean }) {
   const active = ACTIVITY_GUIDES.find((guide) => guide.id === activeId) ?? ACTIVITY_GUIDES[0];
 
   const intro = (
-    <div className="lab-panel border-blue-100 bg-blue-50 p-6">
-      <h2 className="text-xl font-bold text-slate-800">✏️ 글쓰기 연구소는 이렇게 씁니다</h2>
+    <div className="px-1">
+      <h2 className="text-2xl font-extrabold text-slate-800">글쓰기 연구소는 이렇게 씁니다</h2>
       <p className="mt-2 text-base leading-relaxed text-slate-600">
         글을 쓰기 <strong>전에</strong> 생각을 여는 네 가지 활동입니다. 학생이 만든 결과는 아지트 글쓰기로 이어져,
         같은 자료를 보고 글을 씁니다.
@@ -72,9 +72,7 @@ export function LabGuide({ compact = false }: { compact?: boolean }) {
     <section className="space-y-3" aria-label="연구소가 돌아가는 순서">
       <div>
         <p className="text-xs font-bold uppercase tracking-wide text-blue-500">모든 활동에 공통</p>
-        <h3 className="mt-1 flex items-center gap-2 text-lg font-bold text-gray-800">
-          <span>🧭</span> 연구소는 이렇게 돌아갑니다
-        </h3>
+        <h3 className="mt-1 text-lg font-bold text-gray-800">연구소는 이렇게 돌아갑니다</h3>
       </div>
       <ol className={compact ? "grid gap-3 sm:grid-cols-2" : "space-y-3"}>
         {LAB_GUIDE_FLOW.map((step) => (
@@ -90,20 +88,17 @@ export function LabGuide({ compact = false }: { compact?: boolean }) {
   const notes = (
     <section className="space-y-3" aria-label="꼭 알아 둘 것">
       <div>
-        <p className="text-xs font-bold uppercase tracking-wide text-amber-600">네 활동 모두에 해당합니다</p>
-        <h3 className="mt-1 flex items-center gap-2 text-lg font-bold text-gray-800">
-          <span>⚠️</span> 꼭 알아 둘 것
-        </h3>
+        <p className="text-xs font-bold uppercase tracking-wide text-blue-500">네 활동 모두에 해당합니다</p>
+        <h3 className="mt-1 text-lg font-bold text-gray-800">꼭 알아 둘 것</h3>
       </div>
       <div className={compact ? "grid gap-3 sm:grid-cols-2" : "space-y-3"}>
         {LAB_GUIDE_NOTES.map((note) => (
-          <details key={note.title} className="lab-panel group border-amber-100 bg-amber-50/40 px-5 py-4">
-            <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-bold text-amber-900">
-              <span aria-hidden="true">{note.icon}</span>
+          <details key={note.title} className="lab-panel group px-5 py-4">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-bold text-gray-800">
               <span className="flex-1">{note.title}</span>
-              <span aria-hidden="true" className="text-sm text-amber-700 transition-transform group-open:rotate-90">▶</span>
+              <span aria-hidden="true" className="text-sm text-gray-500 transition-transform group-open:rotate-90">▶</span>
             </summary>
-            <p className="mt-2 text-sm leading-relaxed text-amber-950/80">{renderInline(note.body)}</p>
+            <p className="mt-2 text-sm leading-relaxed text-gray-600">{renderInline(note.body)}</p>
           </details>
         ))}
       </div>
@@ -114,9 +109,7 @@ export function LabGuide({ compact = false }: { compact?: boolean }) {
     <section className="space-y-4" aria-label="활동별 설명">
       <div>
         <p className="text-xs font-bold uppercase tracking-wide text-blue-500">활동마다 다릅니다 — 눌러서 하나씩 보세요</p>
-        <h3 className="mt-1 flex items-center gap-2 text-lg font-bold text-gray-800">
-          <span>🚀</span> 네 활동은 무엇에 쓰나
-        </h3>
+        <h3 className="mt-1 text-lg font-bold text-gray-800">네 활동은 무엇에 쓰나</h3>
       </div>
 
       {/* 활동 고르기 — 한 번에 하나만 크게 본다. */}
@@ -130,13 +123,12 @@ export function LabGuide({ compact = false }: { compact?: boolean }) {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveId(guide.id)}
-              className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 px-3 py-4 transition-all ${
+              className={`min-h-11 rounded-xl border px-3 py-2.5 transition-all ${
                 selected
-                  ? "border-blue-500 bg-blue-50 shadow-sm"
+                  ? "border-blue-500 bg-blue-50"
                   : "border-gray-200 bg-white hover:border-gray-300"
               }`}
             >
-              <span className="text-3xl">{guide.emoji}</span>
               <span className={`text-sm font-bold ${selected ? "text-blue-700" : "text-gray-700"}`}>
                 {guide.name}
               </span>
@@ -147,12 +139,12 @@ export function LabGuide({ compact = false }: { compact?: boolean }) {
 
       <div className="lab-panel p-6" role="tabpanel">
         <p className="text-lg font-bold leading-relaxed text-gray-900">
-          {active.emoji} {active.purpose}
+          {active.purpose}
         </p>
 
         {/* 결과가 어디로 가는지를 가장 크게 둔다 — 활동을 왜 하는지가 여기 있다. */}
-        <div className="mt-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50 p-5">
-          <p className="text-sm font-bold uppercase tracking-wide text-emerald-700">결과는 이렇게 이어집니다</p>
+        <div className="mt-5 rounded-2xl bg-blue-50 p-5">
+          <p className="text-sm font-bold uppercase tracking-wide text-blue-700">결과는 이렇게 이어집니다</p>
           <p className="mt-2 text-base leading-relaxed text-emerald-950"><FoldText key={active.id} text={active.resultUse} /></p>
         </div>
 
@@ -185,7 +177,6 @@ export function LabGuide({ compact = false }: { compact?: boolean }) {
         {/* 선생님이 정하는 것·부가 기능은 길어서 접어 둔다 — 핵심(결과·학생이 하는 일)만 한 화면에 보이게. */}
         <details key={`${active.id}-setup`} className="group mt-5 rounded-2xl bg-gray-50 px-5 py-4">
           <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-bold text-gray-700">
-            <span aria-hidden="true">⚙️</span>
             <span className="flex-1">선생님이 정하는 것 보기</span>
             <span aria-hidden="true" className="text-sm text-gray-500 transition-transform group-open:rotate-90">▶</span>
           </summary>
@@ -193,9 +184,8 @@ export function LabGuide({ compact = false }: { compact?: boolean }) {
         </details>
 
         {active.extras?.map((extra) => (
-          <details key={`${active.id}-${extra.title}`} className="group mt-3 rounded-2xl border-2 border-blue-100 bg-blue-50/50 px-5 py-4">
-            <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-bold text-blue-800">
-              <span aria-hidden="true">{extra.icon}</span>
+          <details key={`${active.id}-${extra.title}`} className="group mt-3 rounded-2xl bg-gray-50 px-5 py-4">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-bold text-gray-700">
               <span className="flex-1">{extra.title}</span>
               <span aria-hidden="true" className="text-sm text-blue-600 transition-transform group-open:rotate-90">▶</span>
             </summary>
