@@ -1274,6 +1274,20 @@ button:not(:disabled),
   box-shadow: var(--ui-shadow-xs);
 }
 
+/*
+ * 질문 카드 목록: 고른 열 수(--lab-card-columns)가 최대치다. 한 장이 200px 보다 좁아질 폭이면 열이 저절로 줄어
+ * 폰에서는 한 줄에 한 장이 된다.
+ */
+.lab-card-grid {
+  --lab-card-gap: 12px;
+  display: grid;
+  gap: var(--lab-card-gap);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(200px, (100% - (var(--lab-card-columns, 3) - 1) * var(--lab-card-gap)) / var(--lab-card-columns, 3))), 1fr)
+  );
+}
+
 .lab-chips {
   min-width: 0;
   display: flex;

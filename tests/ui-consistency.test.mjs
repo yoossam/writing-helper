@@ -248,14 +248,16 @@ test("화면 폭은 정해진 셋 중 하나만 쓴다", () => {
     }
   }
   assert.deepEqual(offenders, [], `화면 폭을 손으로 적은 자리: ${offenders.join(" / ")}`);
-  // 질문 카드는 가운데 960px 이다. 도움말은 2026-10-20 에 두 열(왼쪽 흐름·알아 둘 것, 오른쪽 활동)로 바꾸며
+  // 질문 카드는 2·3·4열로 나란히 보려고 전체 폭을 쓴다(2026-12-13 선생님 "한 줄이라 한 화면에 다 안 보여". 전에는 가운데 960px). 도움말은 2026-10-20 에 두 열(왼쪽 흐름·알아 둘 것, 오른쪽 활동)로 바꾸며
   // 좌우가 비지 않게 **전체 폭(기본)** 을 쓴다 — 한 열일 때 양옆이 비어 보인다는 지적이었다.
   // (`guide` 는 이 파일에서 다른 화면을 가리키므로 여기서 직접 읽는다.)
   const guidePage = readFileSync("src/app/dashboard/guide/page.tsx", "utf8");
   const settingsPage = readFileSync("src/app/dashboard/settings/page.tsx", "utf8");
   assert.match(guidePage, /className="lab-page__content">/);
   assert.doesNotMatch(guidePage, /lab-page__content--/);
-  assert.match(settingsPage, /lab-page__content lab-page__content--medium/);
+  assert.match(settingsPage, /className="lab-page__content space-y-6"/);
+  assert.match(settingsPage, /COLUMN_CHOICES = \[2, 3, 4\]/);
+  assert.match(settingsPage, /lab-card-grid/);
 });
 
 test("읽는 문장에는 가장 작은 칸을 쓰지 않는다", () => {
