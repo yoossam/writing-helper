@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import {
   deleteQuestionCardSetting,
   getQuestionCardSettings,
@@ -32,6 +32,22 @@ const KEYWORD_TAGS = [
   ...QUESTION_AREAS.map((area) => ({ id: area.id as string, label: area.label })),
 ] as const;
 
+// 한 줄에 몇 장씩 볼지(2026-12-13 선생님 "2,3,4열로"). 이 기기에만 기억한다. 화면이 좁으면 CSS(lab-card-grid)가 알아서 줄인다.
+const COLUMN_CHOICES = [2, 3, 4] as const;
+const DEFAULT_COLUMNS = 3;
+const COLUMNS_STORAGE_KEY = "lab-question-card-columns";
+
+function readSavedColumns(): number {
+  try {
+    const saved = Number(window.localStorage.getItem(COLUMNS_STORAGE_KEY));
+    return COLUMN_CHOICES.some((choice) => choice === saved) ? saved : DEFAULT_COLUMNS;
+  } catch {
+    return DEFAULT_COLUMNS;
+  }
+}
+
+const subscribeNothing = () => () => {};
+
 function getCardCategory(label: string): string {
   return getQuestionAreaId(label);
 }
@@ -48,6 +64,15 @@ export default function SettingsPage() {
   const [deletingCardId, setDeletingCardId] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const savedColumns = useSyncExternalStore(subscribeNothing, readSavedColumns, () => DEFAULT_COLUMNS);
+  const [pickedColumns, setPickedColumns] = useState<number | null>(null);
+  const columns = pickedColumns ?? savedColumns;
+
+  function changeColumns(next: number) {
+    setPickedColumns(next);
+    try { window.localStorage.setItem(COLUMNS_STORAGE_KEY, String(next)); } catch { /* 기억 못 해도 지금 화면은 바뀐다 */ }
+  }
 
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [resetting, setResetting] = useState(false);
@@ -188,9 +213,18 @@ export default function SettingsPage() {
     });
   }, [cardSets, activeTag, searchQuery]);
 
+  const allExpanded = filteredCardSets.length > 0 && filteredCardSets.every((card) => card.isExpanded || card.isEditing);
+
+  function toggleAllExpanded() {
+    const shownIds = new Set(filteredCardSets.map((card) => card.id));
+    setCardSets((prev) => prev.map((card) => (
+      shownIds.has(card.id) && !card.isEditing ? { ...card, isExpanded: !allExpanded } : card
+    )));
+  }
+
   return (
     <main className="lab-page">
-      <div className="lab-page__content lab-page__content--medium space-y-6">
+      <div className="lab-page__content space-y-6">
         {/* 제목은 바탕 위에. 카드 수는 제목 옆 한 줄이면 충분하다(전에는 색 상자 셋) */}
         <div className="lab-page-heading">
           <div>
@@ -239,7 +273,25 @@ export default function SettingsPage() {
             <p className="text-red-500 text-sm bg-red-50 p-4 rounded-xl font-medium">{cardSettingsError}</p>
           )}
 
-          {/* 질문 카드 리스트 (아코디언 형태) */}
+          {!cardSettingsLoading && filteredCardSets.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onClick={toggleAllExpanded} aria-pressed={allExpanded} className="lab-button">
+                {allExpanded ? "질문 모두 접기" : "질문 모두 보기"}
+              </button>
+              {/* 폰은 늘 한 줄에 한 장이라 고를 것이 없다 */}
+              <div className="max-sm:hidden">
+                <div className="lab-segment" role="group" aria-label="한 줄에 보이는 카드 수">
+                  {COLUMN_CHOICES.map((choice) => (
+                    <button key={choice} type="button" aria-pressed={columns === choice} onClick={() => changeColumns(choice)}>
+                      {choice}열
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 질문 카드 목록 — 고른 열 수만큼 나란히, 고치는 카드는 한 줄을 다 쓴다 */}
           {cardSettingsLoading ? (
             <div className="rounded-2xl border border-dashed border-gray-200 px-6 py-12 text-center text-gray-400">
               질문 카드를 불러오고 있어요...
@@ -249,14 +301,14 @@ export default function SettingsPage() {
               해당하는 질문 카드가 없습니다.
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className={`lab-card-grid ${filteredCardSets.some((card) => card.isExpanded) ? "items-start" : ""}`} style={{ "--lab-card-columns": columns } as CSSProperties}>
               {filteredCardSets.map((card, index) => {
                 const badge = getCardBadge(card.label);
 
                 return (
                   <div
                     key={card.id}
-                    className={`rounded-2xl border bg-white shadow-2xs transition-all overflow-hidden ${
+                    className={`flex flex-col rounded-2xl border bg-white shadow-2xs transition-colors overflow-hidden ${card.isEditing ? "col-span-full" : ""} ${
                       card.isNew
                         ? "border-indigo-400 ring-2 ring-indigo-100"
                         : card.isEditing
@@ -265,28 +317,25 @@ export default function SettingsPage() {
                     }`}
                   >
                     {/* 카드 요약 헤더 바 */}
-                    <div className="p-4 sm:p-5 flex items-center justify-between gap-3 flex-wrap">
-                      <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <span className="lab-chip shrink-0 rounded-full">
+                    <div className="p-4 flex flex-1 flex-col gap-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="min-w-0 font-bold text-gray-900 text-base leading-snug [word-break:keep-all] [overflow-wrap:anywhere]">
+                          {card.label}
+                        </h3>
+                        <span className="text-sm text-gray-500 shrink-0">질문 {card.prompts.length}개</span>
+                      </div>
+                      {/* 이름표가 제목과 같은 말이면(기본 카드 12장) 두 번 쓰지 않는다 */}
+                      {badge !== card.label.trim() && (
+                        <span className="lab-chip self-start rounded-full">
                           <span>{badge}</span>
                         </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-gray-900 text-sm sm:text-base truncate">
-                              {card.label}
-                            </h3>
-                            <span className="text-sm font-semibold text-gray-400 shrink-0">
-                              (질문 {card.prompts.length}개)
-                            </span>
-                          </div>
-                          <p className="text-sm text-gray-500 truncate mt-0.5">
-                            {card.description || "설명 없음"}
-                          </p>
-                        </div>
-                      </div>
+                      )}
+                      <p className="text-sm text-gray-500 leading-relaxed [word-break:keep-all] [overflow-wrap:anywhere]">
+                        {card.description || "설명 없음"}
+                      </p>
 
                       {/* 액션 버튼 */}
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="-mx-2 mt-auto flex flex-wrap items-center gap-1">
                         {!card.isEditing ? (
                           <>
                             <button
@@ -319,23 +368,15 @@ export default function SettingsPage() {
 
                     {/* 1. 조회 모드: 질문 힌트 목록 펼침 */}
                     {card.isExpanded && !card.isEditing && (
-                      <div className="px-5 pb-5 pt-1 border-t border-gray-100 bg-gray-50/50 space-y-2">
-                        <p className="text-sm font-bold text-gray-500 mt-2 mb-1">
-                          포함된 질문 힌트 목록 ({card.prompts.length}개)
-                        </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="px-4 py-3 border-t border-gray-100 bg-gray-50/50">
+                        <ol aria-label={`${card.label} 질문 힌트`} className="space-y-1.5">
                           {card.prompts.map((prompt, pIdx) => (
-                            <div
-                              key={pIdx}
-                              className="p-3 rounded-xl bg-white border border-gray-200/80 shadow-2xs flex items-start gap-2.5 text-sm text-gray-800 leading-relaxed font-medium"
-                            >
-                              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-indigo-50 text-indigo-700 text-sm font-bold">
-                                {pIdx + 1}
-                              </span>
-                              <span className="flex-1">{prompt}</span>
-                            </div>
+                            <li key={pIdx} className="flex items-start gap-2 text-sm text-gray-800 leading-relaxed">
+                              <span className="shrink-0 font-bold text-indigo-700">{pIdx + 1}</span>
+                              <span className="min-w-0 flex-1 [word-break:keep-all] [overflow-wrap:anywhere]">{prompt}</span>
+                            </li>
                           ))}
-                        </div>
+                        </ol>
                       </div>
                     )}
 
