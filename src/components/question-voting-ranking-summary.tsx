@@ -56,18 +56,18 @@ export function QuestionVotingTopRanks({
   }
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {podium.map((question) => {
         const style = PODIUM_STYLES[question.rank - 1] ?? PODIUM_STYLES[PODIUM_STYLES.length - 1];
 
         return (
           <div
             key={question.questionId}
-            className={`rounded-3xl border p-5 shadow-sm ${style.border} ${style.background}`}
+            className={`rounded-2xl border p-5 ${style.border} ${style.background}`}
           >
             <div className="flex items-start justify-between gap-3">
               <span className={`text-sm font-bold ${style.accent}`}>{rankLabel(question)}</span>
-              <span className={`rounded-full px-3 py-1 text-sm font-semibold ${style.vote}`}>
+              <span className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold ${style.vote}`}>
                 {question.votes}표
               </span>
             </div>

@@ -70,8 +70,8 @@ function IntegratedEntry({
     ?? "https://xn--vz0ba242ncqcba79xhwx.site";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-xl p-8 w-full max-w-sm text-center">
+    <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl shadow-xs p-8 w-full max-w-sm text-center">
         <div className="text-5xl mb-4" aria-hidden="true">{ended ? "🏁" : "🔐"}</div>
         {/* 종료·만료된 활동에 로그인한 학생이 들어오면 로그인 안내가 아니라 끝났다고 알린다(2026-10-11 점검에서 찾음). */}
         <h1 className="text-xl font-bold text-gray-800">{ended ? "활동이 끝났어요" : "학생 로그인이 필요해요"}</h1>
@@ -106,9 +106,8 @@ function IntegratedEntryRedirect({
   }, [roomId, router, sessionId, status]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-xl p-8 w-full max-w-sm text-center">
-        <div className="text-5xl mb-4 animate-bounce" aria-hidden="true">✏️</div>
+    <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl shadow-xs p-8 w-full max-w-sm text-center">
         <h1 className="text-xl font-bold text-gray-800">내 활동을 준비하고 있어요</h1>
         <p className="mt-2 text-sm text-gray-500">아지트 학생 계정으로 바로 입장합니다.</p>
       </div>
@@ -121,11 +120,9 @@ function OutlineBuilderEntry({ roomId, topic }: EntryShellProps) {
     <EntryShell
       roomId={roomId}
       topic={topic}
-      shellClassName="from-yellow-50 to-orange-100"
       topicClassName="bg-orange-50 text-orange-700"
       buttonClassName="bg-orange-400 hover:bg-orange-500"
       inputFocusClassName="focus:border-orange-400"
-      emoji="✏️"
       title="아지트 글쓰기 연구소"
       subtitle="내 번호와 이름을 입력하고 글 개요 만들기를 시작해요"
       helper="질문에 차근차근 답하면 내 글의 뼈대를 만들 수 있어요."
@@ -139,11 +136,9 @@ function QuestionGeneratorEntry({ roomId, topic }: EntryShellProps) {
     <EntryShell
       roomId={roomId}
       topic={topic}
-      shellClassName="from-sky-50 to-cyan-100"
       topicClassName="bg-sky-50 text-sky-700"
       buttonClassName="bg-sky-500 hover:bg-sky-600"
       inputFocusClassName="focus:border-sky-400"
-      emoji="❓"
       title="질문 만들기 놀이터"
       subtitle="내 번호와 이름을 입력하고 나에게 맞는 방법으로 질문을 만들어요"
       helper="직접 질문을 만들 수도 있고, 질문 카드의 도움을 받아 바꿔볼 수도 있어요."
@@ -157,11 +152,9 @@ function QuestionVotingEntry({ roomId, topic }: EntryShellProps) {
     <EntryShell
       roomId={roomId}
       topic={topic}
-      shellClassName="from-violet-50 to-indigo-100"
       topicClassName="bg-violet-50 text-violet-700"
       buttonClassName="bg-violet-500 hover:bg-violet-600"
       inputFocusClassName="focus:border-violet-400"
-      emoji="🗳️"
       title="좋은 질문 고르기"
       subtitle="내 번호와 이름을 입력하고 가장 좋은 질문을 골라요"
       helper="친구들이 만든 질문을 읽고 가장 생각해보고 싶은 질문을 선택해요."
@@ -175,11 +168,9 @@ function OneLineShareEntry({ roomId, topic }: EntryShellProps) {
     <EntryShell
       roomId={roomId}
       topic={topic}
-      shellClassName="from-rose-50 to-pink-100"
       topicClassName="bg-rose-50 text-rose-700"
       buttonClassName="bg-rose-500 hover:bg-rose-600"
       inputFocusClassName="focus:border-rose-400"
-      emoji="💬"
       title="한줄모아"
       subtitle="내 번호와 이름을 입력하고 핵심단어를 담은 한 줄을 나눠요"
       helper="한 줄을 쓰고 나면 친구 문장을 읽으며 좋아요로 반응할 수 있어요."
@@ -193,11 +184,9 @@ function HanjaWritingEntry({ roomId, topic }: EntryShellProps) {
     <EntryShell
       roomId={roomId}
       topic={topic}
-      shellClassName="from-amber-50 to-orange-100"
       topicClassName="bg-amber-50 text-amber-700"
       buttonClassName="bg-amber-500 hover:bg-amber-600"
       inputFocusClassName="focus:border-amber-400"
-      emoji="📜"
       title="한자 활용 문장 만들기"
       subtitle="번호와 이름을 입력하고 한자어의 뜻을 살려 문장을 만들어요"
       helper="한자 카드와 관련 단어를 살펴본 뒤 자연스러운 문장을 써 보세요."
@@ -209,21 +198,17 @@ function HanjaWritingEntry({ roomId, topic }: EntryShellProps) {
 function EntryShell({
   roomId,
   topic,
-  shellClassName,
   topicClassName,
   buttonClassName,
   inputFocusClassName,
-  emoji,
   title,
   subtitle,
   helper,
   buttonLabel,
 }: EntryShellProps & {
-  shellClassName: string;
   topicClassName: string;
   buttonClassName: string;
   inputFocusClassName: string;
-  emoji: string;
   title: string;
   subtitle: string;
   helper: string;
@@ -269,10 +254,9 @@ function EntryShell({
   }
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br ${shellClassName} flex items-center justify-center p-4`}>
-      <div className="bg-white rounded-3xl shadow-xl p-8 w-full max-w-sm">
+    <div className="lab-student-page min-h-screen flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl shadow-xs p-8 w-full max-w-sm">
         <div className="text-center mb-8">
-          <div className="text-6xl mb-3">{emoji}</div>
           <h1 className="text-2xl font-bold text-gray-800">{title}</h1>
           <p className="text-gray-500 mt-2 text-sm leading-relaxed">{subtitle}</p>
           {topic && (
@@ -309,7 +293,6 @@ function EntryShell({
           </div>
           {error && (
             <div className="bg-red-50 border border-red-200 rounded-2xl p-4 text-center">
-              <p className="text-2xl mb-2">⚠️</p>
               <p className="text-red-600 text-sm whitespace-pre-line font-medium">{error}</p>
             </div>
           )}
@@ -318,7 +301,7 @@ function EntryShell({
             disabled={pending}
             className={`w-full py-4 text-white rounded-2xl font-bold text-lg disabled:opacity-50 transition-colors ${buttonClassName}`}
           >
-            {pending ? "확인 중..." : `${buttonLabel} 🚀`}
+            {pending ? "확인 중..." : `${buttonLabel}`}
           </button>
         </form>
       </div>

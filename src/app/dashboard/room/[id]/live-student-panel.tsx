@@ -155,7 +155,7 @@ function StudentQrModal({
           onClick={copyUrl}
           className="w-full py-2.5 bg-gray-100 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-200 transition-colors"
         >
-          🔗 링크 복사
+          링크 복사
         </button>
         <button
           onClick={onClose}
@@ -472,7 +472,7 @@ function QuestionResultsModal({
                     onClick={() => setBoardExpanded(true)}
                     className="rounded-full border border-emerald-200/60 bg-emerald-400/20 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-emerald-400/30"
                   >
-                    🔍 크게 보기
+                    크게 보기
                   </button>
                   <button
                     type="button"
@@ -783,7 +783,7 @@ function QuestionResultsModal({
                                   onClick={() => startEdit(result.sessionId, selection.id, selection.remixedQuestion)}
                                   className="rounded-xl bg-sky-50 px-3 py-1.5 text-sm font-semibold text-sky-700 hover:bg-sky-100"
                                 >
-                                  ✏️ 수정
+                                  수정
                                 </button>
                               </div>
                             )}
@@ -1018,7 +1018,7 @@ function StudentSessionResultModal({
                     </div>
                     {showQuestionCards && selection.originalPrompt && (
                       <p className="text-sm text-gray-500 mb-1.5 bg-white/70 p-2 rounded-lg">
-                        💡 {selection.originalPrompt}
+                        {selection.originalPrompt}
                       </p>
                     )}
                     <p className="text-sm font-semibold text-sky-950 whitespace-pre-line">
@@ -1054,7 +1054,7 @@ function StudentSessionResultModal({
                         </p>
                         {match && (
                           <span className="inline-block mt-2 text-xs font-bold text-violet-700 bg-white px-2.5 py-0.5 rounded-full border border-violet-100">
-                            🗳️ 학급 전체 {match.votes}표 득표
+                            학급 전체 {match.votes}표 득표
                           </span>
                         )}
                       </div>
@@ -1071,7 +1071,7 @@ function StudentSessionResultModal({
               <div className="rounded-2xl border border-rose-100 bg-rose-50/60 p-5">
                 <p className="text-sm font-bold text-rose-500 mb-2">내가 작성한 한 줄</p>
                 <p className="text-base font-semibold text-rose-950 leading-relaxed bg-white p-4 rounded-xl shadow-sm">
-                  💬 &ldquo;{currentOneLine?.content || (typeof session.submission === "object" && session.submission !== null && "content" in session.submission ? String((session.submission as Record<string, unknown>).content) : "작성된 문장이 없습니다.")}&rdquo;
+                  &ldquo;{currentOneLine?.content || (typeof session.submission === "object" && session.submission !== null && "content" in session.submission ? String((session.submission as Record<string, unknown>).content) : "작성된 문장이 없습니다.")}&rdquo;
                 </p>
                 {currentOneLine && (
                   <div className="mt-3 flex items-center justify-between text-sm text-rose-700">
@@ -1259,7 +1259,7 @@ function HanjaWritingResultsModal({
             </div>
           ) : (
             <div className="space-y-5">
-              <section className="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-5">
+              <section className="rounded-3xl border border-amber-200 bg-white p-5">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.24em] text-amber-500">Best 5</p>
@@ -1566,12 +1566,12 @@ export default function LiveStudentPanel({
         />
       )}
 
-      <div className="bg-white rounded-2xl border border-gray-200/90 shadow-md p-4 sm:p-5 space-y-3.5">
+      <div className="lab-panel p-5 space-y-5">
         {/* 상단 액션 바 (실시간 상태 + 결과 모아보기 버튼) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             {isActive && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
+              <span className="lab-chip lab-chip--on gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 실시간 갱신 중
               </span>
@@ -1590,206 +1590,123 @@ export default function LiveStudentPanel({
               <button
                 type="button"
                 onClick={() => setIsQuestionResultsOpen(true)}
-                className="rounded-xl bg-sky-500 hover:bg-sky-600 px-3 py-1.5 text-sm font-bold text-white shadow-2xs transition-all active:scale-95"
+                className="lab-button lab-button--primary"
               >
-                📡 전체 질문 실시간 보기
+                전체 질문 실시간 보기
               </button>
             )}
             {activityType === "question_voting" && (
               <button
                 type="button"
                 onClick={() => setIsQuestionVotingResultsOpen(true)}
-                className="rounded-xl bg-violet-500 hover:bg-violet-600 px-3 py-1.5 text-sm font-bold text-white shadow-2xs transition-all active:scale-95 disabled:cursor-not-allowed disabled:bg-violet-200"
+                className="lab-button lab-button--primary"
                 disabled={questionVotingResults.length === 0}
               >
-                📊 좋은 질문 결과 보기
+                좋은 질문 결과 보기
               </button>
             )}
             {activityType === "one_line_share" && (
               <button
                 type="button"
                 onClick={() => setIsOneLineShareResultsOpen(true)}
-                className="rounded-xl bg-rose-500 hover:bg-rose-600 px-3 py-1.5 text-sm font-bold text-white shadow-2xs transition-all active:scale-95 disabled:cursor-not-allowed disabled:bg-rose-200"
+                className="lab-button lab-button--primary"
                 disabled={oneLineShareResults.length === 0}
               >
-                💬 한줄모아 결과 보기
+                한줄모아 결과 보기
               </button>
             )}
             {activityType === "hanja_writing" && (
               <button
                 type="button"
                 onClick={() => setIsHanjaWritingResultsOpen(true)}
-                className="rounded-xl bg-amber-500 hover:bg-amber-600 px-3 py-1.5 text-sm font-bold text-white shadow-2xs transition-all active:scale-95 disabled:cursor-not-allowed disabled:bg-amber-200"
+                className="lab-button lab-button--primary"
                 disabled={hanjaWritingResults.length === 0}
               >
-                📜 한자 문장 결과 보기
+                한자 문장 결과 보기
               </button>
             )}
           </div>
         </div>
 
-        {/* 📊 슬림 현황 대시보드 (20명 기준) */}
+        {/* 학급 현황: 숫자 셋 + 막대 하나 */}
         {(() => {
           const totalCount = students.length || (doneSessions.length + activeSessions.length);
           const donePct = totalCount > 0 ? Math.round((doneSessions.length / totalCount) * 100) : 0;
           const activePct = totalCount > 0 ? Math.round((activeSessions.length / totalCount) * 100) : 0;
-          const notConnectedPct = totalCount > 0 ? Math.max(0, 100 - donePct - activePct) : 0;
 
           return (
-            <div className="rounded-xl bg-slate-50/80 border border-slate-200/70 p-3 space-y-2">
-              <div className="flex items-center justify-between text-sm font-bold text-gray-500">
-                <span>학급 전체 진척도 (총 {totalCount}명)</span>
-                <span className="text-emerald-700 font-extrabold">{donePct}% 완료 ({doneSessions.length}명)</span>
-              </div>
-
-              {/* 3단 프로그레스 바 */}
-              <div className="h-2.5 w-full rounded-full bg-gray-200 overflow-hidden flex shadow-inner">
-                <div
-                  style={{ width: `${donePct}%` }}
-                  className="bg-emerald-500 transition-all duration-500"
-                  title={`제출 완료: ${doneSessions.length}명 (${donePct}%)`}
-                />
-                <div
-                  style={{ width: `${activePct}%` }}
-                  className="bg-sky-400 transition-all duration-500"
-                  title={`작성 중: ${activeSessions.length}명 (${activePct}%)`}
-                />
-                <div
-                  style={{ width: `${notConnectedPct}%` }}
-                  className="bg-gray-300 transition-all duration-500"
-                  title={`시작 전: ${notConnected.length}명 (${notConnectedPct}%)`}
-                />
-              </div>
-
-              {/* 3개 지표 인라인 카드 */}
-              <div className="grid grid-cols-3 gap-2 text-center pt-0.5">
-                <div className="rounded-lg bg-white px-2 py-1.5 border border-emerald-200 shadow-2xs">
-                  <span className="text-sm font-bold text-emerald-700 block">🟢 완료</span>
-                  <span className="text-lg font-black text-emerald-800 leading-tight block mt-0.5">
-                    {doneSessions.length}<span className="text-sm font-normal text-gray-400">/{totalCount}</span>
-                  </span>
+            <div className="space-y-3">
+              <dl className="lab-stats">
+                <div>
+                  <dt>제출 완료</dt>
+                  <dd>{doneSessions.length}<small>/{totalCount}명</small></dd>
                 </div>
-
-                <div className="rounded-lg bg-white px-2 py-1.5 border border-sky-200 shadow-2xs">
-                  <span className="text-sm font-bold text-sky-700 block">🔵 작성 중</span>
-                  <span className="text-lg font-black text-sky-800 leading-tight block mt-0.5">
-                    {activeSessions.length}<span className="text-sm font-normal text-gray-400">명</span>
-                  </span>
+                <div>
+                  <dt>작성 중</dt>
+                  <dd>{activeSessions.length}<small>명</small></dd>
                 </div>
-
-                <div className="rounded-lg bg-white px-2 py-1.5 border border-gray-200 shadow-2xs">
-                  <span className="text-sm font-bold text-gray-500 block">⚪ 시작 전</span>
-                  <span className="text-lg font-black text-gray-700 leading-tight block mt-0.5">
-                    {notConnected.length}<span className="text-sm font-normal text-gray-400">명</span>
-                  </span>
+                <div>
+                  <dt>시작 전</dt>
+                  <dd>{notConnected.length}<small>명</small></dd>
                 </div>
+              </dl>
+              <div
+                className="flex h-1.5 w-full overflow-hidden rounded-full bg-gray-200"
+                role="img"
+                aria-label={`제출 완료 ${donePct}%, 작성 중 ${activePct}%`}
+              >
+                <div style={{ width: `${donePct}%` }} className="bg-indigo-700 transition-all duration-500" />
+                <div style={{ width: `${activePct}%` }} className="bg-indigo-300 transition-all duration-500" />
               </div>
             </div>
           );
         })()}
 
-        {/* 1. 제출 완료 학생 목록 (최상단 배치: 결과 조회 및 피드백 우선) */}
+        {/* 학생 이름을 누르면 그 학생 결과가 열린다. 끝낸 학생이 맨 위 — 아지트 글 확인 창의 이름 단추와 같은 모양 */}
         {doneSessions.length > 0 && (
-          <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3">
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm font-bold text-emerald-800 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                ✅ 제출 완료 ({doneSessions.length}명)
-              </p>
-              <p className="text-sm text-emerald-700 font-medium">
-                {activityType === "question_generator"
-                  ? "보기 → 학생 질문 상세"
-                  : activityType === "question_voting"
-                    ? "보기 → 학생 선택 결과"
-                    : activityType === "one_line_share"
-                      ? "보기 → 학생 문장 상세"
-                      : activityType === "hanja_writing"
-                        ? "보기 → 학생 문장 상세"
-                    : showResultQr
-                      ? "QR 버튼 → 학생 개인 결과 QR"
-                      : "보기 → 학생 개요 상세"}
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+          <div>
+            <h3 className="lab-names__title">제출 완료 <span>이름을 누르면 결과를 볼 수 있어요</span></h3>
+            <ul className="lab-names">
               {doneSessions.map((s) => (
-                <div
-                  key={s.id}
-                  className="flex items-center justify-between gap-1.5 bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 shadow-2xs hover:border-emerald-300 transition-colors"
-                >
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-emerald-100 text-sm font-bold text-emerald-700 font-mono">
-                      {s.student_number}
-                    </span>
-                    <span className="text-sm font-bold text-gray-800 truncate">{s.student_name}</span>
-                  </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    {activityType === "outline_builder" && showResultQr ? (
-                      <button
-                        type="button"
-                        onClick={() => setQrTarget(s)}
-                        className="text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded font-medium transition-colors"
-                        title="개인 결과 QR 보기"
-                      >
-                        QR
-                      </button>
-                    ) : null}
-                    <button
-                      type="button"
-                      onClick={() => setActiveSessionResult(s)}
-                      className="text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-0.5 rounded shadow-2xs transition-all active:scale-95"
-                    >
-                      보기 →
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* 2. 작성 중인 학생 목록 (중간 배치) */}
-        {activeSessions.length > 0 && (
-          <div className="rounded-xl border border-sky-100 bg-sky-50/40 p-3">
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm font-bold text-sky-800 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
-                ✏️ 작성 중인 학생 ({activeSessions.length}명)
-              </p>
-              <span className="text-sm text-sky-600 font-medium">실시간 작성 진행</span>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-1.5">
-              {activeSessions.map((s) => (
-                <div key={s.id} className="rounded-lg border border-sky-200 bg-white px-2 py-1.5 shadow-2xs flex items-center gap-1.5">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-sky-100 text-sm font-bold text-sky-700 font-mono">
-                    {s.student_number}
-                  </span>
-                  <span className="text-sm font-bold text-gray-800 truncate flex-1">{s.student_name}</span>
-                  {s.level && (
-                    <span className={`text-xs px-1 rounded shrink-0 ${levelStyle(s.level)}`}>
-                      {levelLabel(s.level)}
-                    </span>
+                <li key={s.id}>
+                  <button type="button" onClick={() => setActiveSessionResult(s)} aria-label={`${s.student_number}번 ${s.student_name} 결과 보기`}>
+                    <span>{s.student_number}</span> {s.student_name}
+                  </button>
+                  {activityType === "outline_builder" && showResultQr && (
+                    <button type="button" onClick={() => setQrTarget(s)} aria-label={`${s.student_name} 개인 결과 QR 보기`}>QR</button>
                   )}
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
 
-        {/* 3. 시작 전 학생 목록 (컴팩트 칩 그리드) */}
-        {notConnected.length > 0 && (
-          <div className="rounded-xl border border-gray-200 bg-gray-50/60 p-3">
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm font-bold text-gray-600">⬜ 시작 전 ({notConnected.length}명)</p>
-              <span className="text-sm text-gray-400">미참여 학생</span>
-            </div>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6 gap-1">
-              {notConnected.map((s) => (
-                <div key={s.id} className="flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-1 text-sm shadow-2xs">
-                  <span className="text-sm text-gray-400 font-mono w-3.5 shrink-0">{s.student_number}</span>
-                  <span className="text-sm text-gray-600 font-medium truncate">{s.student_name}</span>
-                </div>
+        {activeSessions.length > 0 && (
+          <div>
+            <h3 className="lab-names__title">작성 중</h3>
+            <ul className="lab-names">
+              {activeSessions.map((s) => (
+                <li key={s.id} className="is-plain">
+                  <span>{s.student_number}</span> {s.student_name}
+                  {s.level && (
+                    <span className={`text-xs px-1 rounded shrink-0 ${levelStyle(s.level)}`}>{levelLabel(s.level)}</span>
+                  )}
+                </li>
               ))}
-            </div>
+            </ul>
+          </div>
+        )}
+
+        {notConnected.length > 0 && (
+          <div>
+            <h3 className="lab-names__title">시작 전</h3>
+            <ul className="lab-names">
+              {notConnected.map((s) => (
+                <li key={s.id} className="is-plain is-waiting">
+                  <span>{s.student_number}</span> {s.student_name}
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 

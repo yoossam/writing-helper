@@ -83,7 +83,7 @@ export function TeacherQuestionAdder({ roomId }: { roomId: string }) {
   return (
     <section className="mb-5 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-5" aria-label="선생님 질문">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h4 className="text-lg font-bold text-violet-900">👩‍🏫 선생님 질문 {questions.length > 0 ? `${questions.length}개` : ""}</h4>
+        <h4 className="text-lg font-bold text-violet-900">선생님 질문 {questions.length > 0 ? `${questions.length}개` : ""}</h4>
         <p className="text-sm text-violet-700">
           질문이 모자라면 더해 주세요. 좋은 질문 고르기 후보로 담긴 채 올라가고, 학생들이 개요 짜기에서 불러올 수 있어요.
         </p>
@@ -153,7 +153,7 @@ export function TeacherQuestionAdder({ roomId }: { roomId: string }) {
                       disabled={busy}
                       className="rounded-lg bg-violet-50 px-2.5 py-1 text-sm font-semibold text-violet-700 hover:bg-violet-100"
                     >
-                      ✏️ 수정
+                      수정
                     </button>
                     <button
                       type="button"

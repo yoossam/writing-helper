@@ -24,7 +24,7 @@ export function DashboardTabs({ classes, integratedRoster = false }: DashboardTa
     <div className="space-y-6">
       <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-gray-800">내 학급 목록</h2>
+            <h2 className="text-2xl font-extrabold text-gray-800">내 학급</h2>
             {integratedRoster ? (
               <a href={AGIT_HOME_URL} className="lab-button lab-button--quiet">
                 아지트에서 학급 관리
@@ -40,7 +40,7 @@ export function DashboardTabs({ classes, integratedRoster = false }: DashboardTa
           </div>
 
           {integratedRoster && (
-            <div className="lab-panel border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-800">
+            <div className="text-sm text-gray-500">
               아지트의 학급과 학생 명단을 그대로 사용합니다. 아지트에서 학생을 추가하거나 수정하면
               연구소에도 별도 동기화 없이 바로 반영됩니다.
             </div>
@@ -48,7 +48,6 @@ export function DashboardTabs({ classes, integratedRoster = false }: DashboardTa
 
           {classes.length === 0 ? (
             <div className="lab-panel lab-empty">
-              <div className="text-6xl mb-5">🏫</div>
               <p className="text-xl text-gray-500 font-medium">
                 {integratedRoster ? "아지트에 등록된 학급이 없습니다." : "아직 만든 학급이 없습니다."}
               </p>
@@ -76,12 +75,9 @@ export function DashboardTabs({ classes, integratedRoster = false }: DashboardTa
                 <Link
                   key={cls.id}
                   href={`/dashboard/class/${cls.id}`}
-                  className="lab-panel p-7 hover:shadow-md hover:border-blue-200 group"
+                  className="lab-panel p-5 hover:shadow-md group"
                 >
                   <div className="flex items-start justify-between mb-4">
-                    <span className="text-4xl group-hover:scale-110 transition-transform duration-200">
-                      🏫
-                    </span>
                     <span className="lab-chip">
                       {cls.grade_level}
                     </span>

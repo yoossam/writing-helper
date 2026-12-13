@@ -84,7 +84,7 @@ export function StudentResultQr({
               onClick={copyUrl}
               className="w-full py-3 bg-gray-100 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-200 transition-colors"
             >
-              {copied ? "✅ 링크 복사됨" : "🔗 링크 복사"}
+              {copied ? "링크 복사됨" : "링크 복사"}
             </button>
             <button
               onClick={() => setExpanded(false)}

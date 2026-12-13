@@ -37,7 +37,7 @@ export default function QRCodeSection({ roomUrl, shortUrl }: { roomUrl: string; 
   return (
     <>
       <div className="border-t border-gray-100 pt-6 mt-6">
-        <p className="text-sm font-medium text-gray-700 mb-4 text-center">📱 학생들에게 QR 코드 또는 참여 링크를 보여주세요</p>
+        <p className="text-sm font-medium text-gray-700 mb-4 text-center">학생들에게 QR 코드 또는 참여 링크를 보여주세요</p>
         <div className="flex flex-col items-center gap-4">
           {qrSmall && (
             <button
@@ -49,7 +49,7 @@ export default function QRCodeSection({ roomUrl, shortUrl }: { roomUrl: string; 
               <img src={qrSmall} alt="QR 코드" className="w-48 h-48" />
               <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-indigo-500/0 group-hover:bg-indigo-500/10 transition-colors">
                 <span className="opacity-0 group-hover:opacity-100 transition-opacity text-sm font-medium text-indigo-700 bg-white/90 px-2 py-1 rounded-lg shadow">
-                  🔍 크게 보기
+                  크게 보기
                 </span>
               </div>
             </button>
@@ -65,7 +65,7 @@ export default function QRCodeSection({ roomUrl, shortUrl }: { roomUrl: string; 
                   onClick={() => copyUrl("short", shortUrl)}
                   className="text-sm text-indigo-600 font-medium hover:text-indigo-800 whitespace-nowrap"
                 >
-                  {copiedTarget === "short" ? "✅ 복사됨" : "복사"}
+                  {copiedTarget === "short" ? "복사됨" : "복사"}
                 </button>
               </div>
             )}
@@ -78,7 +78,7 @@ export default function QRCodeSection({ roomUrl, shortUrl }: { roomUrl: string; 
                 onClick={() => copyUrl("full", roomUrl)}
                 className="text-sm text-indigo-500 font-medium hover:text-indigo-700 whitespace-nowrap"
               >
-                {copiedTarget === "full" ? "✅ 복사됨" : "복사"}
+                {copiedTarget === "full" ? "복사됨" : "복사"}
               </button>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function QRCodeSection({ roomUrl, shortUrl }: { roomUrl: string; 
             onClick={e => e.stopPropagation()}
           >
             <div className="text-center">
-              <h2 className="text-4xl font-black text-gray-900 tracking-tight">📱 QR 코드를 스캔하세요</h2>
+              <h2 className="text-4xl font-black text-gray-900 tracking-tight">QR 코드를 스캔하세요</h2>
               <p className="text-lg text-gray-500 mt-3">교실 뒤쪽에서도 한눈에 보일 수 있는 크기입니다.</p>
             </div>
             

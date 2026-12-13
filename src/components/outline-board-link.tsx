@@ -83,7 +83,7 @@ export function OutlineBoardLinkView({
         onClick={() => { setOpenedAt(new Date().toISOString()); setOpen(true); }}
         aria-haspopup="dialog"
       >
-        <span className="outline-board-link__title">👀 친구 개요 모음</span>
+        <span className="outline-board-link__title">친구 개요 모음</span>
         <span className="outline-board-link__url">{SAMLINK_DISPLAY_HOST}/{board.slug}</span>
         {expired ? (
           <span className="outline-board-link__badge">기간이 끝났어요</span>
@@ -100,7 +100,7 @@ export function OutlineBoardLinkView({
       {open && (
         <div className="outline-board-modal" role="dialog" aria-modal="true" aria-label="친구 개요 모음">
           <div className="outline-board-modal__bar">
-            <span className="font-bold text-[var(--ui-ink-strong)]">👀 친구 개요 모음 · {SAMLINK_DISPLAY_HOST}/{board.slug}</span>
+            <span className="font-bold text-[var(--ui-ink-strong)]">친구 개요 모음 · {SAMLINK_DISPLAY_HOST}/{board.slug}</span>
             <button type="button" className="lab-button" onClick={close}>✕ 닫고 내 개요로</button>
           </div>
           <div className="outline-board-modal__body">

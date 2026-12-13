@@ -18,21 +18,9 @@ const WRITING_LABEL: Record<ActivityType, string> = {
   hanja_writing: "한자 활용 문장 만들기",
 };
 
-const WRITING_EMOJI: Record<ActivityType, string> = {
-  outline_builder: "📝",
-  question_generator: "❓",
-  question_voting: "🗳️",
-  one_line_share: "💬",
-  hanja_writing: "📜",
-};
-
 function labelFor(slug: DraftActivitySlug): string {
   return WRITING_LABEL[slug];
 }
-function emojiFor(slug: DraftActivitySlug): string {
-  return WRITING_EMOJI[slug];
-}
-
 function getDraftTitle(draft: ActivityDraftSummary) {
   if (draft.activitySlug === "question_voting") {
     const base = draft.sourceRoomTopic || draft.sourceRoomTitle || draft.topic;
@@ -63,13 +51,12 @@ export function DraftSessionsPanel({ classId }: { classId: string }) {
 
   return (
     <div>
-      <h2 className="text-lg font-bold text-gray-800 mb-4">🟡 이어서 수정할 활동 초안 ({drafts.length})</h2>
+      <h2 className="text-lg font-bold text-gray-800 mb-4">이어서 만들 활동 {drafts.length}</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         {drafts.map((draft) => (
-          <div key={draft.storageKey} className="relative bg-white rounded-2xl p-6 shadow-sm border border-amber-100">
+          <div key={draft.storageKey} className="relative bg-white rounded-[18px] p-5 shadow-xs">
             <Link href={hrefFor(draft)} className="block">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-2xl">{emojiFor(draft.activitySlug)}</span>
                 <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold">초안</span>
               </div>
               <h3 className="font-bold text-gray-800 text-base">

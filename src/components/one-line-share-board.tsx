@@ -26,11 +26,11 @@ export function OneLineShareTopRanks({
   if (podium.length === 0) return null;
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {podium.map((entry) => (
         <div
           key={entry.entryId}
-          className={`rounded-3xl border p-5 shadow-sm ${
+          className={`rounded-2xl border p-5 ${
             PODIUM_STYLES[entry.rank - 1] ?? PODIUM_STYLES[PODIUM_STYLES.length - 1]
           }`}
         >

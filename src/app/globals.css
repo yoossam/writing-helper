@@ -33,6 +33,9 @@
 
   --ui-page: #f8f5f1;
   --ui-page-warm: #fffdf8;
+  --ui-page-neutral: #f6f5f7;   /* 흰 카드가 또렷한 차분한 바탕 — 아지트 교사 화면과 같은 값 */
+  --ui-surface-neutral: #f4f4f6;
+  --ui-border-neutral: #e7e7ea;
   --ui-surface: #ffffff;
   --ui-surface-muted: #f3eff3;
   --ui-ink: #1d1d1d;
@@ -779,57 +782,122 @@ button:not(:disabled),
   cursor: pointer;
 }
 
-.lab-shell {
-  min-height: 100%;
+/*
+ * 교사 화면 틀(2026-12-13 선생님 "글쓰기 연구소도 같은 방향으로") — 아지트 교사 화면과 같은 짜임.
+ *   넓은 화면: 왼쪽 흰 기둥 하나(브랜드 → 메뉴 → 계정) + 차분한 바탕 위 본문.
+ *   1023px 이하: 기둥을 위로 편다(한 줄은 브랜드·계정, 한 줄은 메뉴). 교사는 PC 기준이라 폰 전용 배치는 두지 않는다.
+ * ⚠️ 아지트 원본은 `vibe_agit/src/components/teacher/TeacherDashboard.css` 다. 한쪽을 바꾸면 다른 쪽도 같이 바꾼다.
+ *
+ * 색은 화면마다 고치지 않고 여기서 모은다: 활동마다 다르던 파랑·하늘·청록·보라·분홍·주황을 주색 한 벌로,
+ * 회색은 아지트 교사 화면의 차분한 회색으로. 초록(끝냄)·노랑(알림)·빨강(지우기·오류)만 뜻이 있어 남긴다.
+ */
+.lab-shell,
+.lab-student {
+  --lab-font-writing: var(--font-ui-sans), "A2Z", "Noto Sans KR", sans-serif;
+  --ui-page: var(--ui-page-neutral);
+  --ui-surface-muted: var(--ui-surface-neutral);
+  --ui-border: var(--ui-border-neutral);
+  --color-gray-50: #f6f5f7;
+  --color-gray-100: #f1f1f4;
+  --color-gray-200: #e7e7ea;
+  --color-gray-400: #77737a;
+  --color-slate-50: #f6f5f7;
+  --color-slate-100: #f1f1f4;
+  --color-slate-200: #e7e7ea;
+  --color-slate-400: #77737a;
+  --color-blue-50: #f7f0fd; --color-blue-100: #efe3fa; --color-blue-200: #dcc8ef; --color-blue-300: #c6a6e3; --color-blue-400: #8656b8; --color-blue-500: #6d3a9c; --color-blue-600: #5b2a86; --color-blue-700: #5b2a86; --color-blue-800: #4a1f6f; --color-blue-900: #3a1858; --color-blue-950: #250e3a;
+  --color-indigo-50: #f7f0fd; --color-indigo-100: #efe3fa; --color-indigo-200: #dcc8ef; --color-indigo-300: #c6a6e3; --color-indigo-400: #8656b8; --color-indigo-500: #6d3a9c; --color-indigo-600: #5b2a86; --color-indigo-700: #5b2a86; --color-indigo-800: #4a1f6f; --color-indigo-900: #3a1858; --color-indigo-950: #250e3a;
+  --color-sky-50: #f7f0fd; --color-sky-100: #efe3fa; --color-sky-200: #dcc8ef; --color-sky-300: #c6a6e3; --color-sky-400: #8656b8; --color-sky-500: #6d3a9c; --color-sky-600: #5b2a86; --color-sky-700: #5b2a86; --color-sky-800: #4a1f6f; --color-sky-900: #3a1858; --color-sky-950: #250e3a;
+  --color-cyan-50: #f7f0fd; --color-cyan-100: #efe3fa; --color-cyan-200: #dcc8ef; --color-cyan-300: #c6a6e3; --color-cyan-400: #8656b8; --color-cyan-500: #6d3a9c; --color-cyan-600: #5b2a86; --color-cyan-700: #5b2a86; --color-cyan-800: #4a1f6f; --color-cyan-900: #3a1858; --color-cyan-950: #250e3a;
+  --color-teal-50: #f7f0fd; --color-teal-100: #efe3fa; --color-teal-200: #dcc8ef; --color-teal-300: #c6a6e3; --color-teal-400: #8656b8; --color-teal-500: #6d3a9c; --color-teal-600: #5b2a86; --color-teal-700: #5b2a86; --color-teal-800: #4a1f6f; --color-teal-900: #3a1858; --color-teal-950: #250e3a;
+  --color-violet-50: #f7f0fd; --color-violet-100: #efe3fa; --color-violet-200: #dcc8ef; --color-violet-300: #c6a6e3; --color-violet-400: #8656b8; --color-violet-500: #6d3a9c; --color-violet-600: #5b2a86; --color-violet-700: #5b2a86; --color-violet-800: #4a1f6f; --color-violet-900: #3a1858; --color-violet-950: #250e3a;
+  --color-purple-50: #f7f0fd; --color-purple-100: #efe3fa; --color-purple-200: #dcc8ef; --color-purple-300: #c6a6e3; --color-purple-400: #8656b8; --color-purple-500: #6d3a9c; --color-purple-600: #5b2a86; --color-purple-700: #5b2a86; --color-purple-800: #4a1f6f; --color-purple-900: #3a1858; --color-purple-950: #250e3a;
+  --color-fuchsia-50: #f7f0fd; --color-fuchsia-100: #efe3fa; --color-fuchsia-200: #dcc8ef; --color-fuchsia-300: #c6a6e3; --color-fuchsia-400: #8656b8; --color-fuchsia-500: #6d3a9c; --color-fuchsia-600: #5b2a86; --color-fuchsia-700: #5b2a86; --color-fuchsia-800: #4a1f6f; --color-fuchsia-900: #3a1858; --color-fuchsia-950: #250e3a;
+  --color-pink-50: #f7f0fd; --color-pink-100: #efe3fa; --color-pink-200: #dcc8ef; --color-pink-300: #c6a6e3; --color-pink-400: #8656b8; --color-pink-500: #6d3a9c; --color-pink-600: #5b2a86; --color-pink-700: #5b2a86; --color-pink-800: #4a1f6f; --color-pink-900: #3a1858; --color-pink-950: #250e3a;
+  --color-rose-50: #f7f0fd; --color-rose-100: #efe3fa; --color-rose-200: #dcc8ef; --color-rose-300: #c6a6e3; --color-rose-400: #8656b8; --color-rose-500: #6d3a9c; --color-rose-600: #5b2a86; --color-rose-700: #5b2a86; --color-rose-800: #4a1f6f; --color-rose-900: #3a1858; --color-rose-950: #250e3a;
+  --color-orange-50: #f7f0fd; --color-orange-100: #efe3fa; --color-orange-200: #dcc8ef; --color-orange-300: #c6a6e3; --color-orange-400: #8656b8; --color-orange-500: #6d3a9c; --color-orange-600: #5b2a86; --color-orange-700: #5b2a86; --color-orange-800: #4a1f6f; --color-orange-900: #3a1858; --color-orange-950: #250e3a;
   background: var(--ui-page);
   color: var(--ui-ink);
+  font-family: var(--font-ui-soft), "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+}
+
+/* 학생이 쓰는 칸과 학생이 쓴 글은 에이투지체 그대로(맞춤법 밑줄 겹침판도 같은 글꼴이어야 자리가 맞는다) */
+.lab-student textarea,
+.lab-spelling,
+.lab-spelling__overlay,
+.lab-spelling__control,
+.lab-writing {
+  font-family: var(--lab-font-writing, var(--font-ui-sans));
+}
+
+.lab-spelling__toolbar,
+.lab-spelling__notice {
+  font-family: var(--font-ui-soft), "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+}
+
+.lab-student-page {
+  background: var(--ui-page);
+}
+
+.lab-footer {
+  padding: var(--ui-space-4);
+  border-top: 1px solid var(--ui-border-neutral);
+  background: var(--ui-surface);
+  color: var(--ui-ink-muted);
+  font-family: var(--font-ui-soft), "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.lab-footer a {
+  text-underline-offset: 2px;
+}
+
+.lab-footer a:hover {
+  text-decoration: underline;
+}
+
+.lab-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
   font-size: var(--text-base);
   line-height: 1.55;
 }
 
-.lab-shell__chrome {
+.lab-shell__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.lab-shell__side {
   position: sticky;
   z-index: 40;
   top: 0;
-  border-bottom: 1px solid var(--ui-border);
-  background: var(--ui-mesh);
-}
-
-.lab-shell__header,
-.lab-shell__nav,
-.lab-page__content {
-  width: 100%;
-  margin-inline: 0;
-  padding-inline: clamp(24px, 1.5vw, 48px);
-}
-
-.lab-shell__header {
-  min-height: 66px;
+  width: clamp(220px, 17vw, 320px);
+  height: 100vh;
+  height: 100dvh;
+  flex: none;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-space-5);
-  padding-block: var(--ui-space-3);
+  flex-direction: column;
+  border-right: 1px solid var(--ui-border);
+  background: var(--ui-surface);
 }
 
 .lab-brand {
   min-width: 0;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--ui-space-3);
+  gap: 11px;
+  padding: var(--ui-space-5) var(--ui-space-6) var(--ui-space-4);
   color: inherit;
   text-decoration: none;
 }
 
 .lab-brand__mark {
-  width: 40px;
-  height: 40px;
   flex: none;
   display: grid;
   place-items: center;
-  border: 1px solid var(--ui-primary-border);
-  border-radius: var(--ui-radius-lg);
-  background: var(--ui-primary-soft);
   color: var(--ui-primary);
   font-size: var(--text-xl);
 }
@@ -838,48 +906,45 @@ button:not(:disabled),
   display: block;
   color: var(--ui-ink-muted);
   font-size: var(--text-xs);
-  font-weight: 800;
-  line-height: 1.2;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .lab-brand__title {
   display: block;
-  margin-top: 2px;
-  color: var(--ui-ink-strong);
+  color: var(--ui-primary-ink);
   font-size: var(--text-lg);
-  font-weight: 900;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
-.lab-shell__actions {
+.lab-shell__account {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: var(--ui-space-2);
+  padding: var(--ui-space-3) var(--ui-space-3) var(--ui-space-3) var(--ui-space-6);
+  border-top: 1px solid var(--ui-border);
 }
 
 .lab-profile {
-  padding-inline: var(--ui-space-2);
-  color: var(--ui-ink-muted);
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ui-ink-strong);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.lab-shell__nav-wrap {
-  border-top: 1px solid var(--ui-border);
-  /* 머리말(파스텔)과 다른 층으로 보이게 흰 띠 — 아지트 교사 메뉴 줄과 같다(디자인 v2). */
-  background: var(--ui-surface);
-  border-bottom: 1px solid var(--ui-border);
-}
-
 .lab-shell__nav {
-  min-height: 52px;
+  min-height: 0;
   display: flex;
-  align-items: stretch;
-  gap: var(--ui-space-2);
-  overflow-x: auto;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--ui-space-1) var(--ui-space-3) var(--ui-space-3);
+  overflow-y: auto;
   scrollbar-width: none;
 }
 
@@ -887,67 +952,58 @@ button:not(:disabled),
   display: none;
 }
 
-/*
- * 메뉴 모양을 아지트와 맞춘다(2026-09-14).
- *
- * 아지트의 업무 메뉴는 **회색 줄 위에 지금 자리만 흰 바탕으로 떠오르는** 모양이고 글자는
- * 0.95rem 이다. 연구소는 흰 줄에 연파랑이 칠해지고 글자가 1rem 이라, 두 화면을 오갈 때
- * 같은 자리의 메뉴가 다르게 보였다. 색·크기·활성 표시를 한 규칙으로 맞춘다.
- */
 .lab-nav-link {
   position: relative;
-  min-height: 40px;
-  display: inline-flex;
-  align-self: center;
+  min-height: 42px;
+  display: flex;
   align-items: center;
-  justify-content: center;
   flex: none;
-  gap: 6px;
-  margin-block: 6px;
-  padding-inline: var(--ui-space-5);
-  border-radius: var(--ui-radius-pill);
+  gap: 11px;
+  padding: 6px var(--ui-space-3);
+  border-radius: var(--ui-radius-sm);
   color: var(--ui-ink-muted);
   font-size: var(--text-base);
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.3;
   text-decoration: none;
-}
-
-/* 아지트로 나가는 메뉴: 안쪽 메뉴와 구분되게 점선으로 감싸고, 현재 자리 표시는 받지 않는다. */
-.lab-nav-link--exit {
-  align-self: center;
-  min-height: 36px;
-  border: 1px dashed var(--ui-border-strong);
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-surface);
+  white-space: nowrap;
 }
 
 .lab-nav-link:hover {
-  color: var(--ui-primary);
-  background: var(--ui-primary-soft);
+  color: var(--ui-ink-strong);
+  background: var(--ui-surface-muted);
 }
 
-/* 지금 있는 자리: 주색으로 채운 알약 + 띠 바닥의 주색 줄 — 아지트 교사 상단 메뉴와 같은 규칙(2026-11-26). */
+/* 지금 있는 자리: 연보라 바탕 + 진한 글자 — 아지트 교사 왼쪽 메뉴와 같은 규칙(2026-12-13). */
 .lab-nav-link[aria-current="page"] {
-  color: var(--ui-on-primary);
-  background: var(--ui-primary);
-  box-shadow: var(--ui-shadow-sm);
+  color: var(--ui-primary-ink);
+  background: var(--ui-primary-soft);
+  font-weight: 800;
 }
 
-.lab-nav-link[aria-current="page"]::after {
+/* 아지트로 나가는 메뉴: 안쪽 메뉴와 옅은 선 하나로 가른다. 현재 자리 표시는 받지 않는다. */
+.lab-nav-link--exit {
+  margin-top: 17px;
+}
+
+.lab-nav-link--exit::before {
   content: "";
   position: absolute;
-  right: 18%;
-  bottom: -6px;
-  left: 18%;
-  height: 4px;
-  border-radius: 4px 4px 0 0;
-  background: var(--ui-primary);
+  top: -9px;
+  right: var(--ui-space-3);
+  left: var(--ui-space-3);
+  height: 1px;
+  background: var(--ui-border);
+}
+
+.lab-page__content {
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: clamp(24px, 2.2vw, 48px);
 }
 
 .lab-page {
-  min-height: calc(100vh - 112px);
+  min-height: 100vh;
   background: var(--ui-page);
 }
 
@@ -1009,9 +1065,8 @@ button:not(:disabled),
 .lab-page-heading h1 {
   color: var(--ui-ink-strong);
   font-size: var(--text-2xl);
-  font-weight: 900;
-  line-height: 1.35;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 .lab-page-heading p {
@@ -1037,8 +1092,7 @@ button:not(:disabled),
 }
 
 .lab-panel {
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-xl);
+  border-radius: 18px;
   background: var(--ui-surface);
   box-shadow: var(--ui-shadow-xs);
 }
@@ -1055,20 +1109,19 @@ button:not(:disabled),
   gap: var(--ui-space-2);
   padding: 7px 14px;
   border: 1px solid var(--ui-border-strong);
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius-md);
   background: var(--ui-surface);
   color: var(--ui-ink-strong);
   font-size: var(--text-sm);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .lab-button:hover {
-  border-color: var(--ui-primary-border);
-  color: var(--ui-primary);
-  background: var(--ui-primary-soft);
+  color: var(--ui-ink-strong);
+  background: var(--ui-surface-muted);
 }
 
 .lab-button--primary {
@@ -1105,12 +1158,12 @@ button:not(:disabled),
   min-height: 24px;
   display: inline-flex;
   align-items: center;
-  padding-inline: 10px;
-  border-radius: var(--ui-radius-pill);
+  padding-inline: 8px;
+  border-radius: 6px;
   background: var(--ui-primary-soft);
-  color: var(--ui-primary);
+  color: var(--ui-primary-ink);
   font-size: var(--text-xs);
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .lab-empty {
@@ -1118,14 +1171,184 @@ button:not(:disabled),
   text-align: center;
 }
 
+.lab-chip--on { background: var(--ui-success-soft); color: var(--ui-success); }
+.lab-chip--off { background: #ececf0; color: var(--ui-ink-muted); }
+.lab-breadcrumb--flush { margin-bottom: 0; }
+
+/* 카드 구석의 조용한 글자 단추 */
+.lab-text-button {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.lab-text-button:hover { background: var(--ui-surface-muted); color: var(--ui-ink-strong); }
+.lab-text-button--danger { color: var(--ui-danger); }
+.lab-text-button--danger:hover { background: var(--ui-danger-soft); color: var(--ui-danger); }
+
+/* 학급 화면의 활동 카드 */
+.lab-room-card { position: relative; }
+.lab-room-card:hover { box-shadow: var(--ui-shadow-sm); }
+.lab-room-card__link { display: block; padding: 18px 20px; border-radius: inherit; }
+.lab-room-card__kind { display: block; min-height: 28px; padding-right: 64px; color: var(--ui-primary-ink); font-size: var(--text-xs); font-weight: 600; }
+.lab-room-card__title { color: var(--ui-ink); font-size: var(--text-lg); font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.lab-room-card__topic { overflow: hidden; margin-top: 2px; color: var(--ui-ink-muted); font-size: var(--text-sm); text-overflow: ellipsis; white-space: nowrap; }
+.lab-room-card__date { margin-top: var(--ui-space-3); color: var(--ui-ink-muted); font-size: var(--text-sm); }
+.lab-room-card__action { position: absolute; top: 10px; right: 10px; }
+
+/* 활동 고르기 카드 */
+.lab-pick-card { display: flex; min-height: 148px; flex-direction: column; padding: 20px 22px; }
+.lab-pick-card:hover { box-shadow: var(--ui-shadow-sm); }
+.lab-pick-card h2 { color: var(--ui-ink); font-size: var(--text-lg); font-weight: 800; }
+.lab-pick-card p { flex: 1; margin-top: 4px; color: var(--ui-ink-muted); font-size: var(--text-sm); line-height: 1.55; word-break: keep-all; }
+.lab-pick-card span { margin-top: var(--ui-space-3); color: var(--ui-primary); font-size: var(--text-sm); font-weight: 600; }
+
+/* 활동 화면 */
+.lab-room-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 6px var(--ui-space-3); }
+.lab-room-heading h1 { color: var(--ui-ink-strong); font-size: var(--text-2xl); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.lab-room-heading p { flex-basis: 100%; color: var(--ui-ink-muted); font-size: var(--text-sm); }
+.lab-section-title { padding: 4px 2px 2px; color: var(--ui-ink); font-size: var(--text-base); font-weight: 800; }
+
+.lab-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-stats > div { padding: 0 var(--ui-space-4); border-left: 1px solid var(--ui-border); }
+.lab-stats > :first-child { padding-left: 0; border-left: 0; }
+.lab-stats dt { color: var(--ui-ink-muted); font-size: var(--text-sm); font-weight: 500; }
+.lab-stats dd { color: var(--ui-ink); font-size: var(--text-2xl); font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.lab-stats small { margin-left: 2px; color: var(--ui-ink-muted); font-size: var(--text-sm); font-weight: 500; }
+
+.lab-names__title { margin-bottom: 8px; color: var(--ui-ink); font-size: var(--text-sm); font-weight: 800; }
+.lab-names__title span { margin-left: 6px; color: var(--ui-ink-muted); font-weight: 500; }
+.lab-names { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-names li { display: inline-flex; gap: 4px; }
+.lab-names button,
+.lab-names .is-plain { min-height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border: 1px solid var(--ui-primary-border); border-radius: var(--ui-radius-pill); background: var(--ui-primary-soft); color: var(--ui-primary-ink); font-size: var(--text-sm); font-weight: 600; }
+.lab-names button:hover { border-color: var(--ui-primary); }
+.lab-names button > span,
+.lab-names .is-plain > span:first-child { font-size: var(--text-xs); font-weight: 500; font-variant-numeric: tabular-nums; opacity: 0.8; }
+.lab-names .is-plain { border-color: var(--ui-border); background: var(--ui-surface); color: var(--ui-ink-strong); }
+.lab-names .is-waiting { background: var(--ui-surface-muted); color: var(--ui-ink-muted); font-weight: 500; }
+
+/* 학생 개요 항목의 순서·빼기 단추 — 태블릿·폰에서 손가락으로 누르므로 44px */
+.lab-move-button { min-width: 44px; min-height: 44px; border-radius: var(--ui-radius-sm); color: var(--ui-ink-muted); font-size: var(--text-sm); }
+.lab-move-button:hover { background: var(--ui-surface-muted); color: var(--ui-ink-strong); }
+.lab-move-button:disabled { opacity: 0.3; background: transparent; }
+.lab-move-button--remove { flex: none; padding-inline: 10px; font-weight: 600; }
+.lab-move-button--remove:hover { background: var(--ui-danger-soft); color: var(--ui-danger); }
+
+/* 구간 단추(둘~셋 중 하나)와 거르기 칩 — 아지트 teacherUi.css 의 teacher-segment·teacher-chips 와 같은 모양 */
+.lab-segment {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-border);
+}
+
+.lab-segment button,
+.lab-chips button {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lab-segment button:hover {
+  color: var(--ui-ink-strong);
+}
+
+.lab-segment button[aria-pressed="true"] {
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  font-weight: 800;
+  box-shadow: var(--ui-shadow-xs);
+}
+
+.lab-chips {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.lab-chips button {
+  border-radius: var(--ui-radius-pill);
+}
+
+.lab-chips button:hover {
+  background: var(--ui-border);
+}
+
+.lab-chips button[aria-pressed="true"] {
+  background: var(--ui-surface);
+  color: var(--ui-primary-ink);
+  font-weight: 800;
+  box-shadow: var(--ui-shadow-xs);
+}
+
+.lab-chips--on-card button[aria-pressed="true"] { background: var(--ui-primary-soft); box-shadow: none; }
+
 @media (max-width: 1023px) {
-  .lab-shell__header,
-  .lab-page__content {
-    padding-inline: 16px;
+  .lab-shell {
+    display: block;
+  }
+
+  .lab-shell__side {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-border);
+  }
+
+  .lab-brand {
+    padding: var(--ui-space-3) var(--ui-space-4) var(--ui-space-2);
+  }
+
+  .lab-brand__eyebrow {
+    display: none;
+  }
+
+  .lab-shell__account {
+    padding: var(--ui-space-2);
+    border-top: 0;
   }
 
   .lab-shell__nav {
-    padding-inline: 8px;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    padding: 0 var(--ui-space-2) 6px;
+    overflow-x: auto;
+  }
+
+  .lab-nav-link {
+    min-height: 44px;
+    gap: 6px;
+    font-size: var(--text-sm);
+  }
+
+  .lab-nav-link--exit {
+    margin: 0;
+  }
+
+  .lab-nav-link--exit::before {
+    content: none;
+  }
+
+  .lab-page__content {
+    padding-inline: 16px;
   }
 
   .lab-page__content--narrow,
@@ -1137,43 +1360,8 @@ button:not(:disabled),
 }
 
 @media (max-width: 767px) {
-  .lab-shell__nav {
-    gap: var(--ui-space-1);
-  }
-
-  .lab-page__content--narrow,
-  .lab-page__content--medium,
-  .lab-page__content--writing {
-    width: calc(100% - 24px);
-  }
-
-  .lab-shell__header {
-    min-height: 58px;
-    gap: var(--ui-space-2);
-  }
-
-  .lab-brand__mark {
-    width: 36px;
-    height: 36px;
-  }
-
-  .lab-brand__eyebrow,
   .lab-profile {
     display: none;
-  }
-
-  .lab-brand__title {
-    font-size: var(--text-base);
-  }
-
-  .lab-shell__actions .lab-button:first-of-type {
-    display: none;
-  }
-
-  .lab-nav-link {
-    min-height: 46px;
-    padding-inline: var(--ui-space-3);
-    font-size: var(--text-sm);
   }
 
   .lab-page__content {
@@ -1183,6 +1371,14 @@ button:not(:disabled),
   .lab-page-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* 손가락으로 누르는 기기(학생 태블릿·폰): 작은 글자 단추도 40px 이상 */
+@media (pointer: coarse) {
+  .lab-student button,
+  .lab-spelling__suggestion {
+    min-height: 40px;
   }
 }
 
@@ -1210,7 +1406,7 @@ button:not(:disabled),
 }
 
 @media print {
-  .lab-shell__chrome,
+  .lab-shell__side,
   body > footer {
     display: none !important;
   }

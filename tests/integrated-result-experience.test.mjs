@@ -23,8 +23,9 @@ const [
 test("통합 연구소의 학생 결과 보기에는 개인 결과 QR과 QR 버튼을 표시하지 않는다", () => {
   assert.match(roomDetailPage, /showResultQr=\{!integratedLab\}/);
   assert.match(liveStudentPanel, /showResultQr && qrTarget \?/);
-  assert.match(liveStudentPanel, /activityType === "outline_builder" && showResultQr \?/);
-  assert.match(liveStudentPanel, /보기 → 학생 개요 상세/);
+  assert.match(liveStudentPanel, /activityType === "outline_builder" && showResultQr &&/);
+  // 2026-12-13 이름 단추 자체가 결과 열기다(전에는 이름 옆 초록 `보기 →`).
+  assert.match(liveStudentPanel, /이름을 누르면 결과를 볼 수 있어요/);
   assert.match(teacherResultPage, /const integratedLab = isIntegratedLab\(\)/);
   assert.match(teacherResultPage, /const showLegacyResultQr = !integratedLab/);
   assert.match(teacherResultPage, /\{showLegacyResultQr \? \(/);

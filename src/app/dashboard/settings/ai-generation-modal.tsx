@@ -11,10 +11,10 @@ interface AiGenerationModalProps {
 }
 
 const LOADING_STEPS = [
-  "💡 주제에 어울리는 핵심 질문 카테고리를 분석하고 있어요...",
-  "🃏 질문 카드에 들어갈 매력적인 질문 힌트를 구상하는 중이에요...",
-  "🎨 학생들이 재미있게 질문을 완성할 수 있도록 쉬운 단어로 조율하고 있어요...",
-  "✨ 마지막으로 이모지와 질문 문장들을 정교하게 가다듬고 있어요...",
+  "주제에 어울리는 핵심 질문 카테고리를 분석하고 있어요...",
+  "질문 카드에 들어갈 매력적인 질문 힌트를 구상하는 중이에요...",
+  "학생들이 재미있게 질문을 완성할 수 있도록 쉬운 단어로 조율하고 있어요...",
+  "마지막으로 이모지와 질문 문장들을 정교하게 가다듬고 있어요...",
 ];
 
 export default function AiGenerationModal({ isOpen, onClose, onSuccess }: AiGenerationModalProps) {
@@ -139,10 +139,10 @@ export default function AiGenerationModal({ isOpen, onClose, onSuccess }: AiGene
       <div className="relative w-full max-w-4xl max-h-[85vh] bg-white rounded-[32px] shadow-2xl overflow-hidden flex flex-col border border-indigo-50/50 animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="px-8 py-5 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-indigo-50/50 via-white to-sky-50/30">
+        <div className="px-8 py-5 border-b border-gray-100 flex items-center justify-between">
           <div>
             <h2 className="text-xl font-extrabold text-gray-800 flex items-center gap-2">
-              <span>✨</span> AI 질문 카드 묶음 생성기
+ AI 질문 카드 묶음 생성기
             </h2>
             <p className="text-sm text-gray-500 mt-0.5">오늘 수업 주제에 딱 맞는 질문 카드 묶음과 질문 힌트를 AI로 빠르게 생성합니다.</p>
           </div>
@@ -160,7 +160,7 @@ export default function AiGenerationModal({ isOpen, onClose, onSuccess }: AiGene
         <div className="flex-1 overflow-y-auto p-8 space-y-6">
           {error && (
             <div className="p-4 bg-red-50 text-red-600 rounded-2xl text-sm font-medium border border-red-100">
-              ⚠️ {error}
+              {error}
             </div>
           )}
 
@@ -239,9 +239,9 @@ export default function AiGenerationModal({ isOpen, onClose, onSuccess }: AiGene
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3.5 bg-gradient-to-r from-indigo-600 to-indigo-500 text-white rounded-xl text-sm font-bold hover:from-indigo-700 hover:to-indigo-600 shadow-lg shadow-indigo-100 transition-all flex items-center justify-center gap-2"
+                  className="flex-1 py-3.5 bg-indigo-700 text-white rounded-xl text-sm font-bold hover:bg-indigo-600 shadow-lg shadow-indigo-100 transition-all flex items-center justify-center gap-2"
                 >
-                  ✨ AI 질문 생성 시작
+                  AI 질문 생성 시작
                 </button>
               </div>
             </form>
@@ -253,7 +253,6 @@ export default function AiGenerationModal({ isOpen, onClose, onSuccess }: AiGene
               <div className="relative">
                 {/* Premium Spinning Ring */}
                 <div className="w-16 h-16 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin" />
-                <span className="absolute inset-0 flex items-center justify-center text-xl animate-pulse">✨</span>
               </div>
               <div className="text-center space-y-2 max-w-md">
                 <h3 className="text-base font-bold text-gray-800">질문을 생성하는 중입니다</h3>
@@ -269,7 +268,7 @@ export default function AiGenerationModal({ isOpen, onClose, onSuccess }: AiGene
             <div className="space-y-6">
               <div className="bg-indigo-50/50 rounded-2xl p-4 border border-indigo-100/60">
                 <p className="text-sm text-indigo-700 font-bold leading-relaxed">
-                  💡 <strong>작성 꿀팁</strong>: AI가 추천한 역할과 질문들을 확인해 보세요. 
+                  <strong>작성 꿀팁</strong>: AI가 추천한 역할과 질문들을 확인해 보세요. 
                   이모지와 텍스트를 마우스로 클릭하면 즉시 수정할 수 있습니다. 
                   수정이 완료된 역할 중 등록할 카드만 왼쪽 체크박스를 켜고 하단 일괄 등록을 누르세요.
                 </p>
@@ -394,9 +393,9 @@ export default function AiGenerationModal({ isOpen, onClose, onSuccess }: AiGene
                 <button
                   type="button"
                   onClick={handleSave}
-                  className="flex-1 py-3.5 bg-gradient-to-r from-indigo-600 to-indigo-500 text-white rounded-xl text-sm font-bold hover:from-indigo-700 hover:to-indigo-600 shadow-lg shadow-indigo-100 transition-all"
+                  className="flex-1 py-3.5 bg-indigo-700 text-white rounded-xl text-sm font-bold hover:bg-indigo-600 shadow-lg shadow-indigo-100 transition-all"
                 >
-                  🚀 선택한 역할 일괄 등록하기
+                  선택한 역할 일괄 등록하기
                 </button>
               </div>
             </div>
@@ -407,7 +406,6 @@ export default function AiGenerationModal({ isOpen, onClose, onSuccess }: AiGene
             <div className="py-12 flex flex-col items-center justify-center space-y-6">
               <div className="relative">
                 <div className="w-16 h-16 border-4 border-emerald-100 border-t-emerald-600 rounded-full animate-spin" />
-                <span className="absolute inset-0 flex items-center justify-center text-xl">💾</span>
               </div>
               <div className="text-center space-y-2">
                 <h3 className="text-base font-bold text-gray-800">데이터베이스에 일괄 저장 중입니다</h3>

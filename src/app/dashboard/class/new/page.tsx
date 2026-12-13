@@ -80,7 +80,6 @@ export default function NewClassPage() {
         <div className="lab-page__content lab-page__content--narrow">
           <Link href="/dashboard" className="lab-breadcrumb">← 학급 목록</Link>
           <div className="lab-panel lab-panel--raised p-7 text-center sm:p-10">
-            <div className="text-5xl mb-4">🏫</div>
             <h1 className="text-2xl font-bold text-gray-800">학급은 아지트에서 한 번만 관리합니다</h1>
             <p className="mt-3 text-base leading-relaxed text-gray-500">
               글쓰기 연구소는 끄적끄적 아지트의 학급과 학생 명단을 그대로 사용합니다.
@@ -106,7 +105,6 @@ export default function NewClassPage() {
         <Link href="/dashboard" className="lab-breadcrumb">← 학급 목록</Link>
         <div className="lab-panel lab-panel--raised p-6 sm:p-10">
           <div className="text-center mb-8">
-            <div className="text-5xl mb-3">🏫</div>
             <h1 className="text-2xl font-bold text-gray-800">새 학급 만들기</h1>
             <p className="text-base text-gray-500 mt-1">학급을 만들고 학생 명단을 등록하세요</p>
           </div>
@@ -177,7 +175,7 @@ export default function NewClassPage() {
 
             <button type="submit" disabled={pending}
               className="lab-button lab-button--primary w-full min-h-13 text-base disabled:opacity-50">
-              {pending ? "학급 만드는 중..." : "✅ 학급 만들기"}
+              {pending ? "학급 만드는 중..." : "학급 만들기"}
             </button>
           </form>
         </div>
@@ -213,9 +211,9 @@ function StudentRow({ num, value, inputRef, onChange, onKeyDown, onPaste }: {
 
 function gradeLabel(grade: string) {
   const map: Record<string, string> = {
-    "저학년": "🌱 저학년 (1~2학년)",
-    "중학년": "🌿 중학년 (3~4학년)",
-    "고학년": "🌳 고학년 (5~6학년)",
+    "저학년": "저학년 (1~2학년)",
+    "중학년": "중학년 (3~4학년)",
+    "고학년": "고학년 (5~6학년)",
   };
   return map[grade] ?? grade;
 }

@@ -458,7 +458,7 @@ export function StudentSpellingTextarea({
           onClick={(event) => openLookup(event.currentTarget)}
           aria-haspopup="dialog"
         >
-          <span aria-hidden="true">🔎</span> 맞춤법 찾아보기
+ 맞춤법 찾아보기
         </button>
       </div>
 
